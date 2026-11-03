@@ -1,5 +1,6 @@
 package net.enderboy500.bellum.data.providers;
 
+import net.enderboy500.bellum.content.BellumExperimentalContent;
 import net.enderboy500.bellum.content.BellumItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -45,10 +46,16 @@ public class BellumModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateFlatItem(BellumItems.HELLFORK_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(BellumItems.TRUE_SIGHT_LENS, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(BellumItems.TRACKING_LENS, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(BellumItems.RECONNAISSANCE_LENS, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(BellumItems.SEEKER_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.OCTONOCULAR_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.CHROMATIC_INVERSION_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.CREEPER_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.BLURRY_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.TRUE_SIGHT_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.ECHO_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.TRACKING_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.RECONNAISSANCE_LENS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BellumExperimentalContent.SPECTRAL_LENS, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(BellumItems.COPPER_SCRIBE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(BellumItems.IRON_SCRIBE, ModelTemplates.FLAT_HANDHELD_ITEM);

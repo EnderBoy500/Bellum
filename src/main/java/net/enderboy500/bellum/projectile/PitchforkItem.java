@@ -1,9 +1,9 @@
 package net.enderboy500.bellum.projectile;
 
-import io.github.ciph3rj.cipherlib.item.component.CipherLibComponents;
-import io.github.ciph3rj.cipherlib.util.ItemUtils;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumDamageTypes;
+import net.enderboy500.enderlib.item.component.EnderLibComponents;
+import net.enderboy500.enderlib.util.EItemUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Position;
@@ -38,7 +38,7 @@ import java.util.List;
 
 public class PitchforkItem extends Item implements ProjectileItem {
     public PitchforkItem(Properties properties) {
-        super(properties.component(CipherLibComponents.CUSTOM_RIPTIDE_TEXTURE, Bellum.id("textures/entity/pitchfork_riptide.png")));
+        super(properties.component(EnderLibComponents.CUSTOM_RIPTIDE_TEXTURE, Bellum.id("textures/entity/pitchfork_riptide.png")));
     }
 
     public static ItemAttributeModifiers createAttributes() {
@@ -60,7 +60,7 @@ public class PitchforkItem extends Item implements ProjectileItem {
     public boolean releaseUsing(ItemStack itemStack, Level level, LivingEntity livingEntity, int i) {
         if (livingEntity instanceof Player player) {
             int j = this.getUseDuration(itemStack, livingEntity) - i;
-            boolean hasAttuning = ItemUtils.hasEnchantment(itemStack, "attuning");
+            boolean hasAttuning = EItemUtils.hasEnchantment(itemStack, "attuning");
             if (j >= 10) {
                 Holder<SoundEvent> holder = EnchantmentHelper.pickHighestLevel(itemStack, EnchantmentEffectComponents.TRIDENT_SOUND).orElse(SoundEvents.TRIDENT_THROW);
                 if (hasAttuning && (player.getHealth() > 0 || player.experienceLevel > 0)) {

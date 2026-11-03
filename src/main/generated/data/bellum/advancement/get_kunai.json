@@ -1,0 +1,33 @@
+{
+  "parent": "bellum:get_bellum_item",
+  "criteria": {
+    "got_kunai": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#bellum:kunais"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.bellum.can_i.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "bellum:iron_kunai"
+    },
+    "title": {
+      "translate": "advancement.bellum.can_i.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_kunai"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -54,10 +54,16 @@
   "item.bellum.netherite_scribe": "Netherite Scribe",
 
   "item.bellum.goggles": "Goggles",
+  "item.bellum.lens": "Lens",
+  "item.bellum.octonocular_lens": "Octonocular Lens",
+  "item.bellum.chromatic_inversion_lens": "Chromatic Inversion Lens",
+  "item.bellum.creeper_lens": "Creeper Lens",
+  "item.bellum.blurry_lens": "Blurry Lens",
   "item.bellum.true_sight_lens": "True Sight Lens",
-  "item.bellum.seeker_lens": "Seeker Lens",
+  "item.bellum.spectral_lens": "Spectral Lens",
   "item.bellum.tracking_lens": "Tracking Lens",
   "item.bellum.reconnaissance_lens": "Reconnaissance Lens",
+  "item.bellum.echo_lens": "Echo Lens",
 
   "item.skin.bellum.ciphered_sickle": "Ciphered Sickle",
   "item.skin.bellum.soul_sickle": "Soul Sickle",
@@ -87,7 +93,8 @@
   "enchantment.bellum.rocket_boost.desc": "Gives a boost when flying with Elytra and jumping",
 
   "tooltip.bellum.kunai.effect": "Effect(s): ",
-  "tooltip.bellum.goggles.lens": "Lens: ",
+  "tooltip.bellum.goggles.lens": "Passive Lens: ",
+  "tooltip.bellum.goggles.active_lens": "Active Lens: ",
 
   "sounds.bellum.soul_sweep_attack": "Soul Sweep Attack",
 
@@ -99,6 +106,24 @@
   "death.attack.stabbed": "%1$s was stabbed",
   "death.attack.stabbed.player": "%1$s was stabbed by %2$s",
   "death.attack.stabbed.item": "%1$s was stabbed by %2$s using %3$s",
+
+  "advancement.bellum.bellum.title": "Bellum",
+  "advancement.bellum.pop_sickle.title": "Pop-Sickle",
+  "advancement.bellum.can_i.title": "Can-I?",
+  "advancement.bellum.sub_scribe.title": "Sub-Scribe",
+  "advancement.bellum.really_sword_on_a_stick.title": "Really, a Sword on a Stick?",
+  "advancement.bellum.goggle_com.title": "Goggle.com",
+  "advancement.bellum.a_fiery_upgrade.title": "A Fiery Upgrade",
+  "advancement.bellum.lens_collector.title": "Lens Collector",
+
+  "advancement.bellum.bellum.desc": "Bellum...",
+  "advancement.bellum.pop_sickle.desc": "Doesn't taste like ice-cream at all.",
+  "advancement.bellum.can_i.desc": "Can I throw it at you?",
+  "advancement.bellum.sub_scribe.desc": "https://www.youtube.com/@enderboy5OO",
+  "advancement.bellum.really_sword_on_a_stick.desc": "No, it's literally a sword on 2 sticks.",
+  "advancement.bellum.goggle_com.desc": "The amount of times I typed Google instead of goggle is unfathomable.",
+  "advancement.bellum.a_fiery_upgrade.desc": "How can I explain it more?",
+  "advancement.bellum.lens_collector.desc": "Collect the lenses",
 
   "itemgroup.bellum": "Bellum"
 }

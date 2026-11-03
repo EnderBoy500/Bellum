@@ -1,10 +1,12 @@
 // 1.21.11	-999999999-01-01T00:00:00	Bellum/Tags for minecraft:item
+b27694be92334f19522006d55c4e114434161d45 data/bellum/tags/item/active_lens.json
 2bf3a7eafd69c022433bc4f2776944d90e7c7cbf data/bellum/tags/item/attuning_dropping_weapon.json
 21c8278f5acc4bb760343bbf14aadb7b7863f190 data/bellum/tags/item/battle_axes.json
+5d8226782874a105eba5bde08e561804114aea59 data/bellum/tags/item/bellum_items.json
 4058207a14e3ec7d661ac92f1322797b78778b0d data/bellum/tags/item/daggers.json
 3d3c331e49c0b184363fb5441e4cd69b85a025aa data/bellum/tags/item/kunais.json
-d631880ce7f4eb736d12a9224e1d1ee2e30e8729 data/bellum/tags/item/lens.json
 352625a944a14cc79c98038162a0b13cc93a7371 data/bellum/tags/item/naginata.json
+876e30184219541c8bb126526ff67e21aa21057c data/bellum/tags/item/passive_lens.json
 43720444137cbce6613c64d9d7199ff67d77e7fc data/bellum/tags/item/reaping_enchantable.json
 4b654bba659427ef52582e3d8375853107ccae4b data/bellum/tags/item/reeling_enchantable.json
 e6a557e0f0c7023bf91eaaf1ba66fadae53fd806 data/bellum/tags/item/rocket_boost_enchantable.json

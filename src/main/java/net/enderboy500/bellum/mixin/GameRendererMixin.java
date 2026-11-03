@@ -1,5 +1,7 @@
 package net.enderboy500.bellum.mixin;
 
+import net.enderboy500.bellum.Bellum;
+import net.enderboy500.bellum.content.BellumExperimentalContent;
 import net.enderboy500.bellum.content.BellumItems;
 import net.enderboy500.bellum.util.BellumDataComponents;
 import net.minecraft.client.Minecraft;
@@ -41,15 +43,17 @@ public abstract class GameRendererMixin implements TrackedWaypoint.Projector, Au
         assert minecraft != null;
         LocalPlayer clientPlayerEntity = this.minecraft.player;
         assert clientPlayerEntity != null;
-        if(clientPlayerEntity.getItemBySlot(EquipmentSlot.HEAD).is(BellumItems.GOGGLES)) {
-            ItemStack stack = clientPlayerEntity.getItemBySlot(EquipmentSlot.HEAD);
-            if (stack.get(BellumDataComponents.LENS) != null && stack.get(BellumDataComponents.LENS).get(BellumDataComponents.SHADER_EFFECT) != null) {
-                this.setPostEffect(stack.get(BellumDataComponents.LENS).get(BellumDataComponents.SHADER_EFFECT));
+        if (Bellum.experimentalEnabled) {
+            if(clientPlayerEntity.getItemBySlot(EquipmentSlot.HEAD).is(BellumExperimentalContent.GOGGLES)) {
+                ItemStack stack = clientPlayerEntity.getItemBySlot(EquipmentSlot.HEAD);
+                if (stack.get(BellumDataComponents.PASSIVE_LENS) != null && stack.get(BellumDataComponents.PASSIVE_LENS).get(BellumDataComponents.SHADER_EFFECT) != null) {
+                    this.setPostEffect(stack.get(BellumDataComponents.PASSIVE_LENS).get(BellumDataComponents.SHADER_EFFECT));
+                } else {
+                    this.clearPostEffect();
+                }
             } else {
                 this.clearPostEffect();
             }
-        } else {
-            this.clearPostEffect();
         }
     }
 }

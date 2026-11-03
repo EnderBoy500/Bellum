@@ -1,11 +1,8 @@
 package net.enderboy500.bellum.mixin;
 
-import io.github.ciph3rj.cipherlib.util.ItemUtils;
 import net.enderboy500.bellum.content.BellumDamageTypes;
-import net.enderboy500.bellum.content.BellumItems;
-import net.enderboy500.bellum.projectile.AnchorItem;
-import net.enderboy500.bellum.util.BellumDataComponents;
 import net.enderboy500.bellum.util.BellumTags;
+import net.enderboy500.enderlib.util.EItemUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -16,7 +13,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
@@ -72,7 +68,7 @@ public abstract class LivingEntityMixin extends Entity {
     @Inject(method = "blockUsingItem", at = @At("TAIL"))
     private void shield(ServerLevel serverLevel, LivingEntity livingEntity, CallbackInfo ci) {
         ItemStack stack = this.getItemBlockingWith();
-        if (ItemUtils.hasEnchantment(stack, "reflect")) {
+        if (EItemUtils.hasEnchantment(stack, "reflect")) {
             livingEntity.hurt(serverLevel.damageSources().source(BellumDamageTypes.REFLECTED), (float) livingEntity.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * 0.45f);
         }
     }

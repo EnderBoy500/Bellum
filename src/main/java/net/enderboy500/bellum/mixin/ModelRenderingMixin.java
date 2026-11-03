@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.client.entity.renderer.HellforkSpecialRenderer;
 import net.enderboy500.bellum.client.entity.renderer.PitchforkSpecialRenderer;
+import net.enderboy500.bellum.client.entity.renderer.SoulforkSpecialRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.resources.Identifier;
@@ -24,6 +25,7 @@ public abstract class ModelRenderingMixin {
     @Inject(method = "bootstrap", at = @At("HEAD"))
     private static void addSpecialModel(CallbackInfo ci) {
         ID_MAPPER.put(Bellum.id("hellfork"), HellforkSpecialRenderer.Unbaked.MAP_CODEC);
+        ID_MAPPER.put(Bellum.id("soulfork"), SoulforkSpecialRenderer.Unbaked.MAP_CODEC);
         ID_MAPPER.put(Bellum.id("pitchfork"), PitchforkSpecialRenderer.Unbaked.MAP_CODEC);
     }
 }

@@ -1,5 +1,6 @@
 package net.enderboy500.bellum.data.providers;
 
+import net.enderboy500.bellum.content.BellumExperimentalContent;
 import net.enderboy500.bellum.content.BellumItems;
 import net.enderboy500.bellum.util.BellumTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -17,6 +18,29 @@ public class BellumItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        valueLookupBuilder(BellumTags.BELLUM_ITEMS)
+                .add(BellumItems.HELLFORK)
+                .add(BellumItems.HELLFORK_UPGRADE_SMITHING_TEMPLATE)
+                .add(BellumItems.ANCHOR)
+                .addOptional(BellumExperimentalContent.GOGGLES)
+                .addOptional(BellumExperimentalContent.OCTONOCULAR_LENS)
+                .addOptional(BellumExperimentalContent.CHROMATIC_INVERSION_LENS)
+                .addOptional(BellumExperimentalContent.CREEPER_LENS)
+                .addOptional(BellumExperimentalContent.BLURRY_LENS)
+                .addOptional(BellumExperimentalContent.TRUE_SIGHT_LENS)
+                .addOptional(BellumExperimentalContent.RECONNAISSANCE_LENS)
+                .addOptional(BellumExperimentalContent.SPECTRAL_LENS)
+                .addOptional(BellumExperimentalContent.TRACKING_LENS)
+
+                .addTag(BellumTags.SICKLES)
+                .addTag(BellumTags.SCYTHES)
+                .addTag(BellumTags.DAGGERS)
+                .addTag(BellumTags.KUNAIS)
+                .addTag(BellumTags.BATTLE_AXE)
+                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.SCRIBE)
+        ;
+
         valueLookupBuilder(BellumTags.SICKLES)
                 .add(BellumItems.WOODEN_SICKLE)
                 .add(BellumItems.STONE_SICKLE)
@@ -184,11 +208,22 @@ public class BellumItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(BellumItems.GOLDEN_NAGINATA)
                 .add(BellumItems.GOLDEN_SCRIBE)
         ;
-        valueLookupBuilder(BellumTags.LENS)
-                .add(BellumItems.TRUE_SIGHT_LENS)
-                .add(BellumItems.TRACKING_LENS)
-                .add(BellumItems.RECONNAISSANCE_LENS)
-                .add(BellumItems.SEEKER_LENS)
+
+        valueLookupBuilder(BellumTags.PASSIVE_LENS)
+                .addOptional(BellumExperimentalContent.LENS)
+                .addOptional(BellumExperimentalContent.TRUE_SIGHT_LENS)
+                .addOptional(BellumExperimentalContent.TRACKING_LENS)
+                .addOptional(BellumExperimentalContent.OCTONOCULAR_LENS)
+                .addOptional(BellumExperimentalContent.CHROMATIC_INVERSION_LENS)
+                .addOptional(BellumExperimentalContent.CREEPER_LENS)
+                .addOptional(BellumExperimentalContent.BLURRY_LENS)
+        ;
+
+        valueLookupBuilder(BellumTags.ACTIVE_LENS)
+                .addOptional(BellumExperimentalContent.LENS)
+                .addOptional(BellumExperimentalContent.RECONNAISSANCE_LENS)
+                .addOptional(BellumExperimentalContent.SPECTRAL_LENS)
+                .addOptional(BellumExperimentalContent.ECHO_LENS)
         ;
     }
 }

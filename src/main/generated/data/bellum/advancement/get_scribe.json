@@ -1,0 +1,33 @@
+{
+  "parent": "bellum:get_bellum_item",
+  "criteria": {
+    "got_scribe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#bellum:scribes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.bellum.sub_scribe.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "bellum:iron_scribe"
+    },
+    "title": {
+      "translate": "advancement.bellum.sub_scribe.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_scribe"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

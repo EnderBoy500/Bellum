@@ -30,24 +30,38 @@ public class GogglesItem extends Item {
 
     @Override
     public boolean overrideOtherStackedOnMe(ItemStack itemStack, ItemStack itemStack2, Slot slot, ClickAction clickAction, Player player, SlotAccess slotAccess) {
-        if (itemStack2.is(BellumTags.LENS) && clickAction == ClickAction.SECONDARY && !itemStack.has(BellumDataComponents.LENS)) {
+        if (itemStack2.is(BellumTags.PASSIVE_LENS) && clickAction == ClickAction.SECONDARY && !itemStack.has(BellumDataComponents.PASSIVE_LENS)) {
             ItemStack stack = itemStack2.copyWithCount(1);
-            itemStack.set(BellumDataComponents.LENS, stack);
+            itemStack.set(BellumDataComponents.PASSIVE_LENS, stack);
             itemStack2.shrink(1);
             return true;
         } else if (itemStack2.is(Items.AIR) && clickAction == ClickAction.SECONDARY) {
-            if (itemStack.get(BellumDataComponents.LENS) != null) {
-                player.addItem(itemStack.get(BellumDataComponents.LENS).copy());
-                itemStack.remove(BellumDataComponents.LENS);
+            if (itemStack.get(BellumDataComponents.PASSIVE_LENS) != null) {
+                player.addItem(itemStack.get(BellumDataComponents.PASSIVE_LENS).copy());
+                itemStack.remove(BellumDataComponents.PASSIVE_LENS);
                 return true;
-            } else return false;
+            } else {
+                if (itemStack.get(BellumDataComponents.ACTIVE_LENS) != null) {
+                    player.addItem(itemStack.get(BellumDataComponents.ACTIVE_LENS));
+                    itemStack.remove(BellumDataComponents.ACTIVE_LENS);
+                    return true;
+                }
+                return false;
+            }
+        }
+        if (itemStack2.is(BellumTags.ACTIVE_LENS) && clickAction == ClickAction.SECONDARY && !itemStack.has(BellumDataComponents.ACTIVE_LENS)) {
+            ItemStack stack = itemStack2.copyWithCount(1);
+            itemStack.set(BellumDataComponents.ACTIVE_LENS, stack);
+            itemStack2.shrink(1);
+            return true;
         }
         else return false;
     }
 
     @Override
     public void appendHoverText(ItemStack itemStack, TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
-        if (itemStack.get(BellumDataComponents.LENS) != null) consumer.accept(Component.translatable("tooltip.bellum.goggles.lens").append(Component.translatable(itemStack.get(BellumDataComponents.LENS).getItem().getDescriptionId())).withStyle(ChatFormatting.GRAY));
+        if (itemStack.get(BellumDataComponents.PASSIVE_LENS) != null) consumer.accept(Component.translatable("tooltip.bellum.goggles.lens").append(Component.translatable(itemStack.get(BellumDataComponents.PASSIVE_LENS).getItem().getDescriptionId())).withStyle(ChatFormatting.GRAY));
+        if (itemStack.get(BellumDataComponents.ACTIVE_LENS) != null) consumer.accept(Component.translatable("tooltip.bellum.goggles.active_lens").append(Component.translatable(itemStack.get(BellumDataComponents.ACTIVE_LENS).getItem().getDescriptionId())).withStyle(ChatFormatting.GRAY));
         super.appendHoverText(itemStack, tooltipContext, tooltipDisplay, consumer, tooltipFlag);
     }
 

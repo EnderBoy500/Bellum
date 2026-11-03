@@ -1,11 +1,11 @@
 package net.enderboy500.bellum.projectile;
 
-import io.github.ciph3rj.cipherlib.util.ItemUtils;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumEntities;
 import net.enderboy500.bellum.content.BellumItems;
 import net.enderboy500.bellum.content.BellumParticleTypes;
 import net.enderboy500.bellum.util.BellumDataComponents;
+import net.enderboy500.enderlib.util.EItemUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -58,9 +58,9 @@ public class ThrownAnchor extends AbstractArrow {
         super(BellumEntities.ANCHOR_ENTITY, livingEntity, level, itemStack, (ItemStack) null);
         this.entityData.set(ID_FOIL, itemStack.hasFoil());
         entityData.set(ANCHOR, itemStack);
-        setReeling(ItemUtils.hasEnchantment(itemStack, "reeling"));
-        setReaping(ItemUtils.hasEnchantment(itemStack, "reaping"));
-        setShockwave(ItemUtils.hasEnchantment(itemStack, "shockwave"));
+        setReeling(EItemUtils.hasEnchantment(itemStack, "reeling"));
+        setReaping(EItemUtils.hasEnchantment(itemStack, "reaping"));
+        setShockwave(EItemUtils.hasEnchantment(itemStack, "shockwave"));
         if (itemStack.has(BellumDataComponents.ANCHOR_CHAIN)) setChain(itemStack.get(BellumDataComponents.ANCHOR_CHAIN));
         else setChain(Bellum.DEFAULT_ANCHOR_CHAIN);
     }
@@ -69,9 +69,9 @@ public class ThrownAnchor extends AbstractArrow {
         super(BellumEntities.ANCHOR_ENTITY, d, e, f, level, itemStack, itemStack);
         this.entityData.set(ID_FOIL, itemStack.hasFoil());
         this.entityData.set(ANCHOR, itemStack);
-        setReeling(ItemUtils.hasEnchantment(itemStack, "reeling"));
-        setReaping(ItemUtils.hasEnchantment(itemStack, "reaping"));
-        setShockwave(ItemUtils.hasEnchantment(itemStack, "shockwave"));
+        setReeling(EItemUtils.hasEnchantment(itemStack, "reeling"));
+        setReaping(EItemUtils.hasEnchantment(itemStack, "reaping"));
+        setShockwave(EItemUtils.hasEnchantment(itemStack, "shockwave"));
         if (itemStack.has(BellumDataComponents.ANCHOR_CHAIN)) setChain(itemStack.get(BellumDataComponents.ANCHOR_CHAIN));
         else setChain(Bellum.DEFAULT_ANCHOR_CHAIN);
     }

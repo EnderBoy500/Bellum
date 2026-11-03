@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bellum:lens",
+    "minecraft:ender_pearl",
+    "minecraft:blaze_powder",
+    "minecraft:ender_eye"
+  ],
+  "result": {
+    "count": 1,
+    "id": "bellum:chromatic_inversion_lens"
+  }
+}

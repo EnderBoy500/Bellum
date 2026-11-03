@@ -1,8 +1,8 @@
 package net.enderboy500.bellum.item;
 
-import io.github.ciph3rj.cipherlib.util.ItemUtils;
 import net.enderboy500.bellum.content.BellumMobEffects;
 import net.enderboy500.bellum.util.BellumTags;
+import net.enderboy500.enderlib.util.EItemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
@@ -27,7 +27,7 @@ public class SickleItem extends Item {
 
     @Override
     public void hurtEnemy(ItemStack itemStack, LivingEntity livingEntity, LivingEntity livingEntity2) {
-        if (!ItemUtils.hasEnchantment(itemStack, "reaping")) {
+        if (!EItemUtils.hasEnchantment(itemStack, "reaping")) {
             Random random = new Random();
             int effectChance = random.nextInt(8) + 1;
             if (effectChance == 4) {

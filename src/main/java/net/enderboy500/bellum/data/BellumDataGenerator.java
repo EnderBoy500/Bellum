@@ -1,6 +1,5 @@
 package net.enderboy500.bellum.data;
 
-import net.enderboy500.bellum.client.entity.BellumEntityModelLayers;
 import net.enderboy500.bellum.content.BellumEnchantments;
 import net.enderboy500.bellum.data.generators.BellumRecipeGenerator;
 import net.enderboy500.bellum.data.providers.*;
@@ -25,6 +24,7 @@ public class BellumDataGenerator implements DataGeneratorEntrypoint {
 				VanillaRegistries::createLookup, Util.backgroundExecutor()
 		);
 
+		pack.addProvider(BellumAdvancementProvider::new);
 		pack.addProvider(BellumItemTagProvider::new);
 		pack.addProvider(BellumEntityTagProvider::new);
 		pack.addProvider(BellumModelProvider::new);

@@ -1,16 +1,14 @@
 package net.enderboy500.bellum.projectile;
 
-import io.github.ciph3rj.cipherlib.item.component.CipherLibComponents;
-import io.github.ciph3rj.cipherlib.util.ItemUtils;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumDamageTypes;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.enderboy500.enderlib.item.component.EnderLibComponents;
+import net.enderboy500.enderlib.util.EItemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -26,17 +24,13 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
-import net.minecraft.world.item.ProjectileItem;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.CandleCakeBlock;
@@ -49,7 +43,7 @@ import java.util.List;
 
 public class HellforkItem extends Item implements ProjectileItem {
     public HellforkItem(Item.Properties properties) {
-        super(properties.fireResistant().component(CipherLibComponents.CUSTOM_RIPTIDE_TEXTURE, Bellum.id("textures/entity/hellfork_riptide.png")));
+        super(properties.fireResistant().component(EnderLibComponents.CUSTOM_RIPTIDE_TEXTURE, Bellum.id("textures/entity/hellfork_riptide.png")));
     }
 
     public static ItemAttributeModifiers createAttributes() {
@@ -71,7 +65,7 @@ public class HellforkItem extends Item implements ProjectileItem {
     public boolean releaseUsing(ItemStack itemStack, Level level, LivingEntity livingEntity, int i) {
         if (livingEntity instanceof Player player) {
             int j = this.getUseDuration(itemStack, livingEntity) - i;
-            boolean hasAttuning = ItemUtils.hasEnchantment(itemStack, "attuning");
+            boolean hasAttuning = EItemUtils.hasEnchantment(itemStack, "attuning");
             if (j >= 10) {
                 Holder<SoundEvent> holder = EnchantmentHelper.pickHighestLevel(itemStack, EnchantmentEffectComponents.TRIDENT_SOUND).orElse(SoundEvents.TRIDENT_THROW);
                 if (hasAttuning && (player.getHealth() > 0 || player.experienceLevel > 0)) {
@@ -164,7 +158,7 @@ public class HellforkItem extends Item implements ProjectileItem {
 
     @Override
     public void hurtEnemy(ItemStack itemStack, LivingEntity livingEntity, LivingEntity livingEntity2) {
-        livingEntity.setRemainingFireTicks(100);
+        livingEntity.igniteForSeconds(8);
         super.postHurtEnemy(itemStack, livingEntity, livingEntity2);
     }
 
@@ -182,7 +176,7 @@ public class HellforkItem extends Item implements ProjectileItem {
                 useOnContext.getItemInHand().hurtAndBreak(1, player, useOnContext.getHand().asEquipmentSlot());
             }
             return InteractionResult.SUCCESS;
-        } else return InteractionResult.PASS;
+        } else return super.useOn(useOnContext);
     }
 
     public Projectile asProjectile(Level level, Position position, ItemStack itemStack, Direction direction) {

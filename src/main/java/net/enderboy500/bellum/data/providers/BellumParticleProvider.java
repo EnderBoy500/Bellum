@@ -1,8 +1,8 @@
 package net.enderboy500.bellum.data.providers;
 
-import io.github.ciph3rj.cipherlib.data.ParticleResourceProvider;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumParticleTypes;
+import net.enderboy500.enderlib.data.ParticleResourceProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.resources.Identifier;
 

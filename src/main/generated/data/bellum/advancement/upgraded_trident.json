@@ -1,0 +1,33 @@
+{
+  "parent": "bellum:get_bellum_item",
+  "criteria": {
+    "upgraded_trident": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bellum:hellfork"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.bellum.a_fiery_upgrade.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "bellum:hellfork"
+    },
+    "title": {
+      "translate": "advancement.bellum.a_fiery_upgrade.title"
+    }
+  },
+  "requirements": [
+    [
+      "upgraded_trident"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

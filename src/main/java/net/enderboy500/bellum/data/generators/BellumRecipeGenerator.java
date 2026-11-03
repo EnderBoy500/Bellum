@@ -1,6 +1,6 @@
 package net.enderboy500.bellum.data.generators;
 
-import io.github.ciph3rj.cipherlib.helper.CipherLibRecipeGenerator;
+import net.enderboy500.bellum.content.BellumExperimentalContent;
 import net.enderboy500.bellum.content.BellumItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -9,14 +9,12 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
 
-public class BellumRecipeGenerator extends CipherLibRecipeGenerator {
+public class BellumRecipeGenerator extends AbstractBellumRecipeGenerator {
     public BellumRecipeGenerator(HolderLookup.Provider registries, RecipeOutput exporter) {
         super(registries, exporter);
     }
@@ -92,48 +90,30 @@ public class BellumRecipeGenerator extends CipherLibRecipeGenerator {
         this.shaped(RecipeCategory.COMBAT, BellumItems.PITCHFORK).define('/', Items.STICK).define('#', Items.IRON_INGOT)
                 .pattern(" ##").pattern(" /#").pattern("/  ").unlockedBy(getHasName(BellumItems.PITCHFORK), has(Items.IRON_INGOT)).save(output);
 
-        this.shaped(RecipeCategory.COMBAT, BellumItems.GOGGLES).define('A', Items.AMETHYST_SHARD).define('C', Items.COPPER_INGOT).define('L', Items.LEATHER)
-                .define('S', Items.STRING).pattern("LSL").pattern("ACA").unlockedBy(getHasName(BellumItems.GOGGLES), has(Items.AMETHYST_SHARD)).save(output);
+        this.shaped(RecipeCategory.COMBAT, BellumExperimentalContent.GOGGLES).define('A', Items.AMETHYST_SHARD).define('C', Items.COPPER_INGOT).define('L', Items.LEATHER)
+                .define('S', Items.STRING).pattern("LSL").pattern("ACA").unlockedBy(getHasName(BellumExperimentalContent.GOGGLES), has(Items.AMETHYST_SHARD)).save(output);
 
         generateScribe(Items.IRON_INGOT, BellumItems.IRON_SCRIBE);
         generateScribe(Items.COPPER_INGOT, BellumItems.COPPER_SCRIBE);
         generateScribe(Items.GOLD_INGOT, BellumItems.GOLDEN_SCRIBE);
         generateScribe(Items.NETHERITE_INGOT, BellumItems.NETHERITE_SCRIBE);
-    }
 
-    public void generateScribe(ItemLike base, Item outputItem) {
-        this.shaped(RecipeCategory.TOOLS, outputItem).define('#', base).define('/', Items.AMETHYST_SHARD).pattern(" /").pattern("# ")
-                .unlockedBy(getHasName(outputItem), has(base)).save(output);
-    }
-
-    public void generateDagger(ItemLike base, Item outputItem) {
-        this.shaped(RecipeCategory.COMBAT, outputItem).define('#', base).define('/', Items.STICK).pattern("#").pattern("/")
-                .unlockedBy(getHasName(outputItem), has(base)).save(output);
-    }
-
-    public void generateSickle(ItemLike base, Item outputItem) {
-        this.shaped(RecipeCategory.COMBAT, outputItem).define('#', base).define('/', Items.STICK).pattern(" # ").pattern("  #").pattern("/# ")
-                .unlockedBy(getHasName(outputItem), has(base)).save(output);
-    }
-
-    public void generateScythe(ItemLike base, ItemLike hoe, Item outputItem) {
-        this.shaped(RecipeCategory.COMBAT, outputItem).define('#', base).define('|', hoe).define('/', Items.STICK).pattern("## ").pattern(" |#").pattern("/  ")
-                .unlockedBy(getHasName(outputItem), has(base)).save(output);
-    }
-
-    public void generateBattleAxe(Item outputItem,ItemLike base) {
-        this.shaped(RecipeCategory.COMBAT, outputItem).define('#', base).define('/', Items.STICK).pattern("###").pattern("#/#").pattern(" / ")
-                .unlockedBy(getHasName(outputItem), has(base)).save(output);
-    }
-
-    public void generateKunai(ItemLike base, Item outputItem) {
-        this.shaped(RecipeCategory.COMBAT, outputItem, 2).define('#', base).define('/', Items.STICK).pattern("#")
-                .pattern("/").pattern("#").unlockedBy(getHasName(outputItem), has(base)).save(output);
-    }
-
-    public void generateNaginata(ItemLike base, Item outputItem) {
-        this.shaped(RecipeCategory.COMBAT, outputItem).define('#', base).define('/', Items.STICK).pattern("  #")
-                .pattern(" / ").pattern("/  ").unlockedBy(getHasName(outputItem), has(base)).save(output);
+        this.shaped(RecipeCategory.MISC, BellumExperimentalContent.LENS).define('#', Items.GLASS_PANE).define('A', Items.AMETHYST_SHARD).pattern(" # ")
+                .pattern("#A#").pattern(" # ").unlockedBy(getHasName(BellumExperimentalContent.LENS), has(Items.AMETHYST_SHARD)).save(output);
+        this.shapeless(RecipeCategory.MISC, BellumExperimentalContent.OCTONOCULAR_LENS).requires(BellumExperimentalContent.LENS).requires(Items.SPIDER_EYE, 8)
+                .unlockedBy(getHasName(BellumExperimentalContent.OCTONOCULAR_LENS), has(BellumExperimentalContent.LENS)).save(output);
+        this.shapeless(RecipeCategory.MISC, BellumExperimentalContent.CHROMATIC_INVERSION_LENS).requires(BellumExperimentalContent.LENS).requires(Items.ENDER_PEARL).requires(Items.BLAZE_POWDER)
+                .requires(Items.ENDER_EYE).unlockedBy(getHasName(BellumExperimentalContent.CHROMATIC_INVERSION_LENS), has(BellumExperimentalContent.LENS)).save(output);
+        this.shapeless(RecipeCategory.MISC, BellumExperimentalContent.TRUE_SIGHT_LENS).requires(BellumExperimentalContent.LENS).requires(Items.LAPIS_LAZULI).requires(Items.GOLD_NUGGET)
+                .unlockedBy(getHasName(BellumExperimentalContent.TRUE_SIGHT_LENS), has(BellumExperimentalContent.LENS)).save(output);
+        this.shapeless(RecipeCategory.MISC, BellumExperimentalContent.TRACKING_LENS).requires(BellumExperimentalContent.LENS).requires(Items.AMETHYST_SHARD, 2).requires(Items.GOLD_INGOT, 2)
+                .unlockedBy(getHasName(BellumExperimentalContent.TRACKING_LENS), has(BellumExperimentalContent.LENS)).save(output);
+        this.shapeless(RecipeCategory.MISC, BellumExperimentalContent.RECONNAISSANCE_LENS).requires(BellumExperimentalContent.LENS).requires(Items.GLOWSTONE_DUST, 2).requires(Items.QUARTZ, 2)
+                .unlockedBy(getHasName(BellumExperimentalContent.RECONNAISSANCE_LENS), has(BellumExperimentalContent.LENS)).save(output);
+        this.shapeless(RecipeCategory.MISC, BellumExperimentalContent.SPECTRAL_LENS).requires(BellumExperimentalContent.LENS).requires(Items.SCULK, 2).requires(Items.SOUL_SAND, 2)
+                .requires(Items.ECHO_SHARD).unlockedBy(getHasName(BellumExperimentalContent.SPECTRAL_LENS), has(BellumExperimentalContent.LENS)).save(output);
+        this.shapeless(RecipeCategory.MISC, BellumExperimentalContent.ECHO_LENS).requires(BellumExperimentalContent.LENS).requires(Items.ECHO_SHARD, 8)
+                .unlockedBy(getHasName(BellumExperimentalContent.ECHO_LENS), has(BellumExperimentalContent.LENS)).save(output);
     }
 
     public static class Provider extends RecipeProvider.Runner {

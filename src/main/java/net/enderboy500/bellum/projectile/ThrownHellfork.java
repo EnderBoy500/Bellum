@@ -1,10 +1,13 @@
 package net.enderboy500.bellum.projectile;
 
+import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumEntities;
 import net.enderboy500.bellum.content.BellumItems;
+import net.enderboy500.bellum.util.BellumDataComponents;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -34,6 +37,7 @@ import java.util.List;
 public class ThrownHellfork extends AbstractArrow {
     private static final EntityDataAccessor<Byte> ID_LOYALTY;
     private static final EntityDataAccessor<Boolean> ID_FOIL;
+    private static final EntityDataAccessor<Identifier> TEXTURE;
     private boolean dealtDamage = false;
     public int clientSideReturnTridentTickCount;
 
@@ -45,18 +49,30 @@ public class ThrownHellfork extends AbstractArrow {
         super(BellumEntities.HELLFORK_ENTITY, livingEntity, level, itemStack, (ItemStack) null);
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(itemStack));
         this.entityData.set(ID_FOIL, itemStack.hasFoil());
+        if (itemStack.has(BellumDataComponents.TRIDENT_TEXTURE)) setTexture(itemStack.get(BellumDataComponents.TRIDENT_TEXTURE));
+        else setTexture(Bellum.HELLFORK_TEXTURE);
     }
 
     protected ThrownHellfork(Level level, double d, double e, double f, ItemStack itemStack) {
         super(BellumEntities.HELLFORK_ENTITY, d, e, f, level, itemStack, itemStack);
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(itemStack));
         this.entityData.set(ID_FOIL, itemStack.hasFoil());
+        if (itemStack.has(BellumDataComponents.TRIDENT_TEXTURE)) setTexture(itemStack.get(BellumDataComponents.TRIDENT_TEXTURE));
+        else setTexture(Bellum.HELLFORK_TEXTURE);
+    }
+
+    public void setTexture(Identifier identifier) {
+        entityData.set(TEXTURE, identifier);
+    }
+    public Identifier getTexture() {
+        return entityData.get(TEXTURE);
     }
 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ID_LOYALTY, (byte) 0);
         builder.define(ID_FOIL, false);
+        builder.define(TEXTURE, Bellum.HELLFORK_TEXTURE);
     }
 
     public void tick() {
@@ -146,7 +162,7 @@ public class ThrownHellfork extends AbstractArrow {
             if (entity instanceof LivingEntity) {
                 LivingEntity livingEntity = (LivingEntity) entity;
                 this.doKnockback(livingEntity, damageSource);
-                livingEntity.setRemainingFireTicks(200);
+                livingEntity.igniteForSeconds(10);
                 this.doPostHurtEffects(livingEntity);
             }
         }
@@ -231,5 +247,6 @@ public class ThrownHellfork extends AbstractArrow {
     static {
         ID_LOYALTY = SynchedEntityData.defineId(ThrownHellfork.class, EntityDataSerializers.BYTE);
         ID_FOIL = SynchedEntityData.defineId(ThrownHellfork.class, EntityDataSerializers.BOOLEAN);
+        TEXTURE = SynchedEntityData.defineId(ThrownHellfork.class, BellumEntities.IDENTIFIER);
     }
 }

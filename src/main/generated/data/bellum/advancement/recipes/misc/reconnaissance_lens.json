@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_reconnaissance_lens": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bellum:lens"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bellum:reconnaissance_lens"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_reconnaissance_lens"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bellum:reconnaissance_lens"
+    ]
+  }
+}

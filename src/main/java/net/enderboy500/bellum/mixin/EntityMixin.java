@@ -1,7 +1,9 @@
 package net.enderboy500.bellum.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.client.event.OutlineEntityEvent;
+import net.enderboy500.bellum.content.BellumExperimentalContent;
 import net.enderboy500.bellum.content.BellumItems;
 import net.enderboy500.bellum.util.BellumDataComponents;
 import net.enderboy500.bellum.util.OutlineDataAttachment;
@@ -42,9 +44,11 @@ public abstract class EntityMixin implements OutlineDataAttachment {
 
     @Inject(method = "isInvisibleTo", at = @At("RETURN"), cancellable = true)
     public void showInvis(Player player, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValue()) {
-            ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
-            if (stack.is(BellumItems.GOGGLES) && stack.get(BellumDataComponents.LENS) != null && stack.get(BellumDataComponents.LENS).is(BellumItems.TRUE_SIGHT_LENS)) cir.setReturnValue(false);
+        if (Bellum.experimentalEnabled) {
+            if (cir.getReturnValue()) {
+                ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
+                if (stack.is(BellumExperimentalContent.GOGGLES) && stack.get(BellumDataComponents.PASSIVE_LENS) != null && stack.get(BellumDataComponents.PASSIVE_LENS).is(BellumExperimentalContent.TRUE_SIGHT_LENS)) cir.setReturnValue(false);
+            }
         }
     }
 }

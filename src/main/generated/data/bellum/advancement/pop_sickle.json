@@ -1,0 +1,33 @@
+{
+  "parent": "bellum:get_bellum_item",
+  "criteria": {
+    "got_sickle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#bellum:sickles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.bellum.pop_sickle.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "bellum:golden_sickle"
+    },
+    "title": {
+      "translate": "advancement.bellum.pop_sickle.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_sickle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

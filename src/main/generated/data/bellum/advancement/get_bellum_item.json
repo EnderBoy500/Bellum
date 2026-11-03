@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "got_bellum_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#bellum:bellum_items"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/background/adventure",
+    "description": {
+      "translate": "advancement.bellum.bellum.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "bellum:iron_sickle"
+    },
+    "title": {
+      "translate": "advancement.bellum.bellum.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_bellum_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

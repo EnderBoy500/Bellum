@@ -1,0 +1,11 @@
+{
+  "values": [
+    "bellum:lens",
+    "bellum:true_sight_lens",
+    "bellum:tracking_lens",
+    "bellum:octonocular_lens",
+    "bellum:chromatic_inversion_lens",
+    "bellum:creeper_lens",
+    "bellum:blurry_lens"
+  ]
+}

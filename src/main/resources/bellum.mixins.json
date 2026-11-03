@@ -4,21 +4,21 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"AnvilMenuMixin",
+		"BlockAttacksMixin",
+		"BlockMixin",
 		"ExampleMixin",
 		"MobMixin",
-		"MappedRegistryMixin",
 		"PlayerMixin",
 		"TridentItemMixin",
 		"LivingEntityMixin",
 		"ModelRenderingMixin",
 		"FireChargeItemMixin",
-		"BlockAttacksMixin",
+		"GameRendererMixin",
 		"HumanoidArmorLayerMixin",
 		"EntityMixin",
-		"GameRendererMixin",
 		"MinecraftMixin",
 		"IceBlockMixin",
-		"BlockMixin"
+		"SkullBlockMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

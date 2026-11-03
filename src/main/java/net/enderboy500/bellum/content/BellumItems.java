@@ -1,12 +1,11 @@
 package net.enderboy500.bellum.content;
 
-import io.github.ciph3rj.cipherlib.helper.RegistryHelper;
-import io.github.ciph3rj.cipherlib.item.component.CipherLibComponents;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.item.*;
 import net.enderboy500.bellum.projectile.*;
-import net.enderboy500.bellum.util.BellumDataComponents;
 import net.enderboy500.bellum.util.SmithingTemplateUtil;
+import net.enderboy500.enderlib.item.component.EnderLibComponents;
+import net.enderboy500.enderlib.registry.template.EItemRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Weapon;
@@ -14,20 +13,22 @@ import net.minecraft.world.item.component.Weapon;
 import java.util.function.Function;
 
 public class BellumItems {
+    static EItemRegistry registry = new EItemRegistry(Bellum.MOD_ID);
+
     public static final Item WOODEN_SICKLE = register("wooden_sickle", properties -> new SickleItem(ToolMaterial.WOOD, 0.25f, -2.8f, properties),
-            new Item.Properties().stacksTo(1).component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+            new Item.Properties().stacksTo(1).component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
     public static final Item STONE_SICKLE = register("stone_sickle", properties -> new SickleItem(ToolMaterial.STONE, 0.25f, -2.8f, properties),
-            new Item.Properties().stacksTo(1).component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+            new Item.Properties().stacksTo(1).component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
     public static final Item COPPER_SICKLE = register("copper_sickle", properties -> new SickleItem(ToolMaterial.COPPER, 0.25f, -2.8f, properties),
-            new Item.Properties().stacksTo(1).component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+            new Item.Properties().stacksTo(1).component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
     public static final Item IRON_SICKLE = register("iron_sickle", properties -> new SickleItem(ToolMaterial.IRON, 0.25f, -2.8f, properties),
-            new Item.Properties().stacksTo(1).component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+            new Item.Properties().stacksTo(1).component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
     public static final Item GOLDEN_SICKLE = register("golden_sickle", properties -> new SickleItem(ToolMaterial.GOLD, 0.25f, -2.8f, properties),
-            new Item.Properties().stacksTo(1).component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+            new Item.Properties().stacksTo(1).component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
     public static final Item DIAMOND_SICKLE = register("diamond_sickle", properties -> new SickleItem(ToolMaterial.DIAMOND, 0.25f, -2.8f, properties),
-            new Item.Properties().stacksTo(1).component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+            new Item.Properties().stacksTo(1).component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
     public static final Item NETHERITE_SICKLE = register("netherite_sickle", properties -> new SickleItem(ToolMaterial.NETHERITE, 0.25f, -2.8f, properties),
-            new Item.Properties().stacksTo(1).fireResistant().component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+            new Item.Properties().stacksTo(1).fireResistant().component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
 
     public static final Item WOODEN_SCYTHE = register("wooden_scythe", properties -> new ScytheItem(ToolMaterial.WOOD, properties),
             new Item.Properties());
@@ -72,14 +73,8 @@ public class BellumItems {
 
     public static final Item HELLFORK = register("hellfork", HellforkItem::new, new Item.Properties().rarity(Rarity.EPIC).repairable(Items.BLAZE_ROD).durability(684).attributes(HellforkItem.createAttributes()).component(DataComponents.TOOL, HellforkItem.createToolProperties()).enchantable(1).component(DataComponents.WEAPON, new Weapon(1)));
     public static final Item PITCHFORK = register("pitchfork", PitchforkItem::new, new Item.Properties().rarity(Rarity.COMMON).repairable(Items.IRON_INGOT).durability(84).attributes(PitchforkItem.createAttributes()).component(DataComponents.TOOL, PitchforkItem.createToolProperties()).enchantable(1).component(DataComponents.WEAPON, new Weapon(1)));
-    public static final Item ANCHOR = register("anchor", AnchorItem::new, new Item.Properties().rarity(Rarity.EPIC).durability(765).component(CipherLibComponents.HAS_SWEEP_ATTACK, true));
+    public static final Item ANCHOR = register("anchor", AnchorItem::new, new Item.Properties().rarity(Rarity.EPIC).durability(765).component(EnderLibComponents.HAS_SWEEP_ATTACK, true));
 
-    public static final Item GOGGLES = register("goggles", GogglesItem::new, new Item.Properties().stacksTo(1));
-
-    public static final Item TRUE_SIGHT_LENS = register("true_sight_lens", Item::new, new Item.Properties().stacksTo(16).component(BellumDataComponents.SHADER_EFFECT, Bellum.id("blue_overlay")));
-    public static final Item SEEKER_LENS = register("seeker_lens", Item::new, new Item.Properties().stacksTo(16).component(BellumDataComponents.SHADER_EFFECT, Bellum.id("green_overlay")));
-    public static final Item TRACKING_LENS = register("tracking_lens", Item::new, new Item.Properties().stacksTo(16).component(BellumDataComponents.SHADER_EFFECT, Bellum.id("yellow_overlay")));
-    public static final Item RECONNAISSANCE_LENS = register("reconnaissance_lens", Item::new, new Item.Properties().stacksTo(16).component(BellumDataComponents.SHADER_EFFECT, Bellum.id("purple_overlay")));
 
     public static final Item HELLFORK_UPGRADE_SMITHING_TEMPLATE = register("hellfork_upgrade_smithing_template", SmithingTemplateUtil::createHellforkUpgradeTemplate, (new Item.Properties()).rarity(Rarity.RARE).fireResistant());
 
@@ -104,7 +99,7 @@ public class BellumItems {
     public static final Item NETHERITE_SCRIBE = register("netherite_scribe", properties -> new ScribeItem(ToolMaterial.NETHERITE, properties), new Item.Properties());
 
     public static Item register(String id, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
-        return RegistryHelper.registerItem(id, itemFactory, settings);
+        return registry.registerItem(id, itemFactory, settings);
     }
 
     public static void loadItems() {}

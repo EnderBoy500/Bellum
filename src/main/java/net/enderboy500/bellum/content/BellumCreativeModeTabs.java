@@ -72,13 +72,20 @@ public class BellumCreativeModeTabs {
                         output.accept(BellumItems.GOLDEN_SCRIBE);
                         output.accept(BellumItems.NETHERITE_SCRIBE);
 
-                        output.accept(BellumItems.GOGGLES);
-                        output.accept(BellumItems.TRUE_SIGHT_LENS);
-                        output.accept(BellumItems.TRACKING_LENS);
-                        output.accept(BellumItems.RECONNAISSANCE_LENS);
-                        output.accept(BellumItems.SEEKER_LENS);
-                    }
-                    )).build());
+                        if (Bellum.experimentalEnabled) {
+                            output.accept(BellumExperimentalContent.GOGGLES);
+                            output.accept(BellumExperimentalContent.LENS);
+                            output.accept(BellumExperimentalContent.TRUE_SIGHT_LENS);
+                            output.accept(BellumExperimentalContent.TRACKING_LENS);
+                            output.accept(BellumExperimentalContent.OCTONOCULAR_LENS);
+                            output.accept(BellumExperimentalContent.CREEPER_LENS);
+                            output.accept(BellumExperimentalContent.CHROMATIC_INVERSION_LENS);
+                            output.accept(BellumExperimentalContent.BLURRY_LENS);
+                            output.accept(BellumExperimentalContent.RECONNAISSANCE_LENS);
+                            output.accept(BellumExperimentalContent.SPECTRAL_LENS);
+                            output.accept(BellumExperimentalContent.ECHO_LENS);
+                        }
+                    })).build());
 
     public static void loadCreativeModeTabs() {}
 }

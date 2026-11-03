@@ -1,24 +1,24 @@
 package net.enderboy500.bellum;
 
-import io.github.ciph3rj.cipherlib.Cipher;
-import io.github.ciph3rj.cipherlib.events.CanEntityHealEvent;
-import io.github.ciph3rj.cipherlib.helper.LootTableModificationHelper;
-import io.github.ciph3rj.cipherlib.util.ItemUtils;
-import io.github.ciph3rj.cipherlib.util.interfaces.VanillaChestLootTableList;
 import net.enderboy500.bellum.content.*;
 import net.enderboy500.bellum.networking.BellumPackets;
 import net.enderboy500.bellum.util.BellumDataComponents;
 import net.enderboy500.bellum.util.BellumTags;
 import net.enderboy500.bellum.util.event.BellumSoundEvents;
+import net.enderboy500.enderlib.events.CanEntityHealEvent;
+import net.enderboy500.enderlib.events.HudEvents;
+import net.enderboy500.enderlib.helper.LootTableModificationHelper;
+import net.enderboy500.enderlib.util.EItemUtils;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,15 +31,21 @@ public class Bellum implements ModInitializer {
 	}
 
 	public static final Identifier HELLFORK_TEXTURE = id("textures/entity/hellfork.png");
+	public static final Identifier SOULFORK_TEXTURE = id("textures/entity/soulfork.png");
 	public static final Identifier PITCHFORK_TEXTURE = id("textures/entity/pitchfork.png");
 
 	public static final Identifier DEFAULT_ANCHOR_CHAIN = id("textures/entity/anchor_chain/default_chain.png");
 	public static final Identifier SOUL_ANCHOR_CHAIN = id("textures/entity/anchor_chain/soul_chain.png");
+	public static final Identifier DUNGEONS_ANCHOR_CHAIN = id("textures/entity/anchor_chain/dungeons_chain.png");
+	public static final Identifier ENCRUSTED_ANCHOR_CHAIN = id("textures/entity/anchor_chain/encrusted_chain.png");
 
 	public static final Identifier DEFAULT_GOGGLES = id("textures/entity/goggles/goggles_default.png");
 
+	public static final boolean experimentalEnabled = false;
+
 	//TODO: Fix skins for battleaxes
 	//TODO: add flint and steel interactions to certain blocks
+	//TODO: Add smelting recipe of tools to nuggets
 
 	///Change Log 1.3.0:F
 	/// Changed how sickles work
@@ -68,11 +74,11 @@ public class Bellum implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("Initializing Bellum");
 
-		Cipher.addModId(MOD_ID);
-
 		BellumItems.loadItems();
-		BellumSkins.loadAndRegister();
+//		BellumSkins.loadAndRegister();
 		BellumCreativeModeTabs.loadCreativeModeTabs();
+
+		if (experimentalEnabled) BellumExperimentalContent.load();
 
 		BellumEnchantments.loadEnchantments();
 		BellumEnchantmentEffects.loadEnchantmentEffects();
@@ -102,13 +108,19 @@ public class Bellum implements ModInitializer {
 		///////////
 
 
-		LootTableModificationHelper.addLootTableModification(VanillaChestLootTableList.BASTION_TREASURE, BellumItems.HELLFORK_UPGRADE_SMITHING_TEMPLATE, 1, 0, 1);
-		LootTableModificationHelper.addLootTableModification(VanillaChestLootTableList.UNDERWATER_RUIN_BIG, BellumItems.ANCHOR, 1, 0, 1);
+		LootTableModificationHelper.addLootTableModification(BuiltInLootTables.BASTION_TREASURE, BellumItems.HELLFORK_UPGRADE_SMITHING_TEMPLATE, 1, 0, 1);
+		LootTableModificationHelper.addLootTableModification(BuiltInLootTables.UNDERWATER_RUIN_BIG, BellumItems.ANCHOR, 1, 0, 1);
 
 		///////////
 
+		if (experimentalEnabled)
+			HudEvents.SCREEN_OVERLAY.register(player -> {
+				if (player.getItemBySlot(EquipmentSlot.HEAD).is(BellumExperimentalContent.GOGGLES)) return id("textures/misc/goggles.png");
+				return null;
+			});
+
 		DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
-			for (Item item : ItemUtils.getAll(BuiltInRegistries.ITEM)) {
+			for (Item item : BuiltInRegistries.ITEM.stream().toList()) {
 				if ((item instanceof BucketItem || item instanceof PotionItem || item.getDefaultInstance().is(Items.POWDER_SNOW_BUCKET) || item.getDefaultInstance().is(Items.MILK_BUCKET) || item.getDefaultInstance().is(Items.ENCHANTED_BOOK))) {
 					modifyContext.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
 				}
@@ -122,11 +134,6 @@ public class Bellum implements ModInitializer {
 		CanEntityHealEvent.EVENT.register(livingEntity -> {
 			return !livingEntity.hasEffect(BellumMobEffects.BLEEDING);
 		});
-
-		LootTableModificationHelper.addLootTableModification(VanillaChestLootTableList.ANCIENT_CITY, BellumItems.TRUE_SIGHT_LENS, 1, 0, 1);
-		LootTableModificationHelper.addLootTableModification(VanillaChestLootTableList.SIMPLE_DUNGEON, BellumItems.RECONNAISSANCE_LENS, 1, 0, 1);
-		LootTableModificationHelper.addLootTableModification(VanillaChestLootTableList.NETHER_FORTRESS, BellumItems.SEEKER_LENS, 1, 0, 1);
-		LootTableModificationHelper.addLootTableModification(VanillaChestLootTableList.JUNGLE_TEMPLE, BellumItems.TRACKING_LENS, 1, 0, 1);
 
 		LOGGER.info("Finished Initializing Bellum");
 	}

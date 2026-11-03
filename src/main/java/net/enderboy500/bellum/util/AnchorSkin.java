@@ -1,13 +1,10 @@
 package net.enderboy500.bellum.util;
 
-import io.github.ciph3rj.cipherlib.item.component.CipherLibComponents;
-import io.github.ciph3rj.cipherlib.util.ModifiedComponent;
-import io.github.ciph3rj.cipherlib.util.skin.ComponentSkin;
-import io.github.ciph3rj.cipherlib.util.skin.ItemSkin;
-import io.github.ciph3rj.cipherlib.util.skin.WeaponSkin;
+import net.enderboy500.enderlib.item.component.EnderLibComponents;
+import net.enderboy500.enderlib.item.skin.ComponentSkin;
+import net.enderboy500.enderlib.util.ModifiedComponent;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -38,7 +35,7 @@ public class AnchorSkin extends ComponentSkin {
         public <T> List<ModifiedComponent<T>> modifiedComponents() {
             List<ModifiedComponent<T>> list = new ArrayList();
             if (this.particleEffect != null) {
-                list.add(ModifiedComponent.create(CipherLibComponents.SWEEP_ATTACK_PARTICLE, this.particleEffect));
+                list.add(ModifiedComponent.create(EnderLibComponents.SWEEP_ATTACK_PARTICLE, this.particleEffect));
             }
 
             if (this.chain != null) {

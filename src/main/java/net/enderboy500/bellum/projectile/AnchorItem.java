@@ -1,10 +1,10 @@
 package net.enderboy500.bellum.projectile;
 
-import io.github.ciph3rj.cipherlib.item.component.CipherLibComponents;
-import io.github.ciph3rj.cipherlib.util.ItemUtils;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumParticleTypes;
 import net.enderboy500.bellum.util.BellumDataComponents;
+import net.enderboy500.enderlib.item.component.EnderLibComponents;
+import net.enderboy500.enderlib.util.EItemUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Position;
@@ -17,7 +17,6 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -27,17 +26,14 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 
-import java.util.List;
-
 public class AnchorItem extends Item implements ProjectileItem {
     public AnchorItem(Properties properties) {
         super(properties.pickaxe(ToolMaterial.NETHERITE, 5, -3).durability(1024).attributes(createAttributes()).repairable(Items.IRON_BLOCK)
-                .component(BellumDataComponents.ANCHOR_CHAIN, Bellum.DEFAULT_ANCHOR_CHAIN).component(CipherLibComponents.SWEEP_ATTACK_PARTICLE, BellumParticleTypes.ANCHOR_SWEEP));
+                .component(BellumDataComponents.ANCHOR_CHAIN, Bellum.DEFAULT_ANCHOR_CHAIN).component(EnderLibComponents.SWEEP_ATTACK_PARTICLE, BellumParticleTypes.ANCHOR_SWEEP));
     }
 
     public static ItemAttributeModifiers createAttributes() {
@@ -55,9 +51,9 @@ public class AnchorItem extends Item implements ProjectileItem {
                 player.awardStat(Stats.ITEM_USED.get(this));
                 if (level instanceof ServerLevel) {
                     ServerLevel serverLevel = (ServerLevel) level;
-                    int damage = ItemUtils.hasEnchantment(itemStack, "shockwave") ? 2 : 1;
+                    int damage = EItemUtils.hasEnchantment(itemStack, "shockwave") ? 2 : 1;
                     itemStack.hurtWithoutBreaking(damage, player);
-                    if (ItemUtils.hasEnchantment(itemStack, "shockwave")) player.getCooldowns().addCooldown(itemStack, 30);
+                    if (EItemUtils.hasEnchantment(itemStack, "shockwave")) player.getCooldowns().addCooldown(itemStack, 30);
                     ItemStack itemStack2 = itemStack.consumeAndReturn(1, player);
                     ThrownAnchor thrownAnchor = Projectile.spawnProjectileFromRotation(ThrownAnchor::new, serverLevel, itemStack2, player, 0.0F, 2.5F, 1.0F);
                     thrownAnchor.setReturnSlot(player.getInventory().getSelectedSlot());

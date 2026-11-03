@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chromatic_inversion_lens": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bellum:lens"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bellum:chromatic_inversion_lens"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chromatic_inversion_lens"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bellum:chromatic_inversion_lens"
+    ]
+  }
+}
