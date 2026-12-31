@@ -1,7 +1,7 @@
 package net.enderboy500.bellum.content;
 
 import net.enderboy500.bellum.Bellum;
-import net.enderboy500.enderlib.registry.template.EUnvariedRegistry;
+import net.enderboy500.enderlib.api.registry.EUnvariedRegistry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageType;
 

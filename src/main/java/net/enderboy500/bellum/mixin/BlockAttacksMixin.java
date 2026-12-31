@@ -1,6 +1,6 @@
 package net.enderboy500.bellum.mixin;
 
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BlockAttacksMixin {
     @Inject(method = "disable", at = @At("HEAD"), cancellable = true)
     public void enchantment(ServerLevel serverLevel, LivingEntity livingEntity, float f, ItemStack itemStack, CallbackInfo ci) {
-        if (EItemUtils.hasEnchantment(itemStack, "second_chance") && livingEntity.getRandom().nextBoolean()) ci.cancel();
+        if (EItemUtil.hasEnchantment(itemStack, "second_chance") && livingEntity.getRandom().nextBoolean()) ci.cancel();
     }
 }

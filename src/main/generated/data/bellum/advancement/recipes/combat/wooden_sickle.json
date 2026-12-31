@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:wooden_sickle"
+        "recipes": "bellum:wooden_sickle"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

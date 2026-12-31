@@ -13,6 +13,6 @@ public class BellumPackets {
     }
 
     public static void load() {
-        registerServerboundPackets(PayloadTypeRegistry.playC2S());
+        registerServerboundPackets(PayloadTypeRegistry.serverboundPlay());
     }
 }

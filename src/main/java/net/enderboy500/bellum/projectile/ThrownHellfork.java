@@ -14,10 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -64,6 +61,7 @@ public class ThrownHellfork extends AbstractArrow {
     public void setTexture(Identifier identifier) {
         entityData.set(TEXTURE, identifier);
     }
+
     public Identifier getTexture() {
         return entityData.get(TEXTURE);
     }
@@ -141,7 +139,7 @@ public class ThrownHellfork extends AbstractArrow {
         Entity entity = entityHitResult.getEntity();
         float f = 9.0F;
         Entity entity2 = this.getOwner();
-        DamageSource damageSource = this.damageSources().trident(this, (Entity) (entity2 == null ? this : entity2));
+        DamageSource damageSource = this.damageSources().trident(this, (entity2 == null ? this : entity2));
         Level var7 = this.level();
         if (var7 instanceof ServerLevel serverLevel) {
             f = EnchantmentHelper.modifyDamage(serverLevel, this.getWeaponItem(), entity, damageSource, f);
@@ -149,7 +147,7 @@ public class ThrownHellfork extends AbstractArrow {
 
         this.dealtDamage = true;
         if (entity.hurtOrSimulate(damageSource, f)) {
-            if (entity.getType() == EntityType.ENDERMAN) {
+            if (entity.getType() == EntityTypes.ENDERMAN) {
                 return;
             }
 
@@ -167,7 +165,7 @@ public class ThrownHellfork extends AbstractArrow {
             }
         }
 
-        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false);
+        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false, 1);
         this.setDeltaMovement(this.getDeltaMovement().multiply(0.02, 0.2, 0.02));
         this.playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
     }
@@ -222,7 +220,7 @@ public class ThrownHellfork extends AbstractArrow {
     private byte getLoyaltyFromItem(ItemStack itemStack) {
         Level var3 = this.level();
         if (var3 instanceof ServerLevel serverLevel) {
-            return (byte) Mth.clamp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(serverLevel, itemStack, this), 0, 127);
+            return (byte) Mth.clampedLerp(EnchantmentHelper.getTridentReturnToOwnerAcceleration(serverLevel, itemStack, this), 0, 127);
         } else {
             return 0;
         }

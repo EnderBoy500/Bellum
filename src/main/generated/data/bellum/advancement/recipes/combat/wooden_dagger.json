@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:wooden_dagger"
+        "recipes": "bellum:wooden_dagger"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -21,7 +21,7 @@ public class IndicatorParticle extends SingleQuadParticle {
     }
 
     @Override
-    protected int getLightColor(float f) {
+    protected int getLightCoords(float a) {
         return 255;
     }
 

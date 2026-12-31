@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:hellfork_smithing"
+        "recipes": "bellum:hellfork_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:hellfork_smithing"
+      "bellum:hellfork_smithing"
     ]
   }
 }

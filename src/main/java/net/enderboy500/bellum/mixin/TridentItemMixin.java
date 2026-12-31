@@ -1,7 +1,7 @@
 package net.enderboy500.bellum.mixin;
 
 import net.enderboy500.bellum.content.BellumDamageTypes;
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -35,7 +35,7 @@ public abstract class TridentItemMixin {
     public void releaseUsing(ItemStack itemStack, Level level, LivingEntity livingEntity, int i, CallbackInfoReturnable<Boolean> cir) {
         if (livingEntity instanceof Player player) {
             int j = this.getUseDuration(itemStack, livingEntity) - i;
-            boolean hasAttuning = EItemUtils.hasEnchantment(itemStack, "attuning");
+            boolean hasAttuning = EItemUtil.hasEnchantment(itemStack, "attuning");
             if (j >= 10) {
                 Holder<SoundEvent> holder = EnchantmentHelper.pickHighestLevel(itemStack, EnchantmentEffectComponents.TRIDENT_SOUND).orElse(SoundEvents.TRIDENT_THROW);
                 if (hasAttuning && (player.getHealth() > 0 || player.experienceLevel > 0)) {
@@ -67,7 +67,7 @@ public abstract class TridentItemMixin {
     @Inject(method = "use", at = @At("RETURN"), cancellable = true)
     public void use(Level level, Player player, InteractionHand interactionHand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack itemStack = player.getItemInHand(interactionHand);
-        if (EItemUtils.hasEnchantment(itemStack, "attuning") && !(player.experienceLevel > 0 || player.getHealth() > 0)) {
+        if (EItemUtil.hasEnchantment(itemStack, "attuning") && !(player.experienceLevel > 0 || player.getHealth() > 0)) {
             cir.setReturnValue(InteractionResult.FAIL);
         }
     }

@@ -10,17 +10,11 @@ import net.minecraft.client.model.object.projectile.TridentModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.renderer.entity.state.ThrownTridentRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
-
-import java.util.List;
 
 public class HellforkRenderer extends EntityRenderer<ThrownHellfork, TrownHellforkRenderState> {
     public static final Identifier TRIDENT_LOCATION = Bellum.id("textures/entity/hellfork.png");
@@ -33,12 +27,12 @@ public class HellforkRenderer extends EntityRenderer<ThrownHellfork, TrownHellfo
 
     public void submit(TrownHellforkRenderState thrownTridentRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(thrownTridentRenderState.yRot - 90.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(thrownTridentRenderState.xRot + 90.0F));
-        List<RenderType> list = ItemRenderer.getFoilRenderTypes(this.model.renderType(thrownTridentRenderState.texture), false, thrownTridentRenderState.isFoil);
-
-        for (int i = 0; i < list.size(); ++i) {
-            submitNodeCollector.order(i).submitModel(this.model, Unit.INSTANCE, poseStack, (RenderType) list.get(i), thrownTridentRenderState.lightCoords, OverlayTexture.NO_OVERLAY, -1, (TextureAtlasSprite) null, thrownTridentRenderState.outlineColor, (ModelFeatureRenderer.CrumblingOverlay) null);
+        poseStack.rotateDegrees(Axis.YP, thrownTridentRenderState.yRot - 90.0F);
+        poseStack.rotateDegrees(Axis.ZP, thrownTridentRenderState.xRot + 90.0F);
+        if (thrownTridentRenderState.isFoil) {
+            submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, RenderTypes.entitySolidGlint(thrownTridentRenderState.texture), thrownTridentRenderState.lightCoords, OverlayTexture.NO_OVERLAY, thrownTridentRenderState.outlineColor);
+        } else {
+            submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, thrownTridentRenderState.texture, thrownTridentRenderState.lightCoords, OverlayTexture.NO_OVERLAY, thrownTridentRenderState.outlineColor);
         }
 
         poseStack.popPose();

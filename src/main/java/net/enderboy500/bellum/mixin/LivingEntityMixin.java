@@ -2,7 +2,7 @@ package net.enderboy500.bellum.mixin;
 
 import net.enderboy500.bellum.content.BellumDamageTypes;
 import net.enderboy500.bellum.util.BellumTags;
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -45,20 +45,20 @@ public abstract class LivingEntityMixin extends Entity {
         int randomDropChance = random.nextInt(20) + 1;
         if (this.getLastAttacker() != null) {
             if (this.getLastAttacker().getWeaponItem().is(BellumTags.ATTUNING_DROPPING_WEAPON) && world instanceof ServerLevel serverLevel) {
-                Optional<Holder<Enchantment>> optional = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getRandomElementOf(BellumTags.DROPPED_BY_ELDER_GUARDIAN, serverLevel.random);
+                Optional<Holder<Enchantment>> optional = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getRandomElementOf(BellumTags.DROPPED_BY_ELDER_GUARDIAN, serverLevel.getRandom());
                 Holder<Enchantment> holder = optional.get();
                 if (holder != null) {
                     ItemStack stack = EnchantmentHelper.createBook(new EnchantmentInstance(holder, 1));
-                    if (this.getType().is(BellumTags.DROPS_ATTUNING) && randomDropChance <= 8)
+                    if (this.is(BellumTags.DROPS_ATTUNING) && randomDropChance <= 8)
                         this.spawnAtLocation(serverLevel, stack);
                 }
             }
             if (this.getLastAttacker().getWeaponItem().is(BellumTags.SHOCKWAVE_DROPPING_WEAPON) && world instanceof ServerLevel serverLevel) {
-                Optional<Holder<Enchantment>> optional = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getRandomElementOf(BellumTags.DROPPED_BY_DROWNED, serverLevel.random);
+                Optional<Holder<Enchantment>> optional = serverLevel.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getRandomElementOf(BellumTags.DROPPED_BY_DROWNED, serverLevel.getRandom());
                 Holder<Enchantment> holder = optional.get();
                 if (holder != null) {
                     ItemStack stack = EnchantmentHelper.createBook(new EnchantmentInstance(holder, 1));
-                    if (this.getType().is(BellumTags.DROPS_SHOCKWAVE) && randomDropChance <= 1)
+                    if (this.is(BellumTags.DROPS_SHOCKWAVE) && randomDropChance <= 1)
                         this.spawnAtLocation(serverLevel, stack);
                 }
             }
@@ -66,10 +66,10 @@ public abstract class LivingEntityMixin extends Entity {
     }
 
     @Inject(method = "blockUsingItem", at = @At("TAIL"))
-    private void shield(ServerLevel serverLevel, LivingEntity livingEntity, CallbackInfo ci) {
+    private void shield(ServerLevel level, LivingEntity attacker, DamageSource source, float damage, boolean fullyBlocked, CallbackInfo ci) {
         ItemStack stack = this.getItemBlockingWith();
-        if (EItemUtils.hasEnchantment(stack, "reflect")) {
-            livingEntity.hurt(serverLevel.damageSources().source(BellumDamageTypes.REFLECTED), (float) livingEntity.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * 0.45f);
+        if (EItemUtil.hasEnchantment(stack, "reflect")) {
+            attacker.hurt(level.damageSources().source(BellumDamageTypes.REFLECTED), (float) attacker.getAttribute(Attributes.ATTACK_DAMAGE).getValue() * 0.45f);
         }
     }
 }

@@ -2,7 +2,7 @@ package net.enderboy500.bellum.client.event;
 
 import net.enderboy500.bellum.networking.packet.RocketBoostC2SPayload;
 import net.enderboy500.bellum.util.BellumTags;
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -17,9 +17,8 @@ public class BellumClientEvents {
         if(stack.isEmpty()) return;
 
         while (minecraft.options.keyJump.consumeClick()) {
-            if (stack.is(BellumTags.ROCKET_BOOST_ENCHANTABLE) && !player.getCooldowns().isOnCooldown(stack) && EItemUtils.hasEnchantment(stack, "rocket_boost")) {
+            if (stack.is(BellumTags.ROCKET_BOOST_ENCHANTABLE) && !player.getCooldowns().isOnCooldown(stack) && EItemUtil.hasEnchantment(stack, "rocket_boost")) {
                 ClientPlayNetworking.send(new RocketBoostC2SPayload(stack));
-                System.out.println("test2");
             }
         }
     }

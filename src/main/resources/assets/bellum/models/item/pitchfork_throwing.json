@@ -3,6 +3,7 @@
     "textures": {
         "particle": "item/pitchfork"
     },
+
     "display": {
         "thirdperson_righthand": {
             "rotation": [ 0, 90, 180 ],

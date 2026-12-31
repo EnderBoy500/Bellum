@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:pitchfork"
+        "recipes": "bellum:pitchfork"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

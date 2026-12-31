@@ -1,6 +1,7 @@
 package net.enderboy500.bellum.client.entity.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Transformation;
 import com.mojang.serialization.MapCodec;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.client.entity.BellumEntityModelLayers;
@@ -8,47 +9,51 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.model.object.projectile.TridentModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.util.Unit;
+import org.joml.Quaternionfc;
+import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
 import java.util.function.Consumer;
 
 public class HellforkSpecialRenderer  implements NoDataSpecialModelRenderer {
+    public static final Transformation DEFAULT_TRANSFORMATION = new Transformation((Vector3fc)null, (Quaternionfc)null, new Vector3f(1.0F, -1.0F, -1.0F), (Quaternionfc)null);
     private final TridentModel model;
 
     public HellforkSpecialRenderer(TridentModel tridentModel) {
         this.model = tridentModel;
     }
 
-    public void submit(ItemDisplayContext itemDisplayContext, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, int j, boolean bl, int k) {
-        poseStack.pushPose();
-        poseStack.scale(1.0F, -1.0F, -1.0F);
-        submitNodeCollector.submitModelPart(this.model.root(), poseStack, this.model.renderType(Bellum.HELLFORK_TEXTURE), i, j, (TextureAtlasSprite)null, false, bl, -1, (ModelFeatureRenderer.CrumblingOverlay)null, k);
-        poseStack.popPose();
+    @Override
+    public void getExtents(final Consumer<Vector3fc> output) {
+        PoseStack poseStack = new PoseStack();
+        this.model.root().getExtentsForGui(poseStack, output);
     }
 
-    public void getExtents(Consumer<Vector3fc> consumer) {
-        PoseStack poseStack = new PoseStack();
-        poseStack.scale(1.0F, -1.0F, -1.0F);
-        this.model.root().getExtentsForGui(poseStack, consumer);
+    @Override
+    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
+        if (hasFoil) {
+            submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, RenderTypes.entitySolidGlint(Bellum.HELLFORK_TEXTURE), lightCoords, overlayCoords, outlineColor);
+        } else {
+            submitNodeCollector.submitModel(this.model, Unit.INSTANCE, poseStack, Bellum.HELLFORK_TEXTURE, lightCoords, overlayCoords, outlineColor);
+        }
     }
 
     @Environment(EnvType.CLIENT)
-    public static record Unbaked() implements SpecialModelRenderer.Unbaked {
-        public static final MapCodec<HellforkSpecialRenderer.Unbaked> MAP_CODEC = MapCodec.unit(new HellforkSpecialRenderer.Unbaked());
+    public static record Unbaked() implements NoDataSpecialModelRenderer.Unbaked {
+        public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(new Unbaked());
 
         public Unbaked() {
         }
 
-        public MapCodec<HellforkSpecialRenderer.Unbaked> type() {
+        public MapCodec<Unbaked> type() {
             return MAP_CODEC;
         }
 
-        public SpecialModelRenderer<?> bake(SpecialModelRenderer.BakingContext bakingContext) {
+        public HellforkSpecialRenderer bake(SpecialModelRenderer.BakingContext bakingContext) {
             return new HellforkSpecialRenderer(new TridentModel(bakingContext.entityModelSet().bakeLayer(BellumEntityModelLayers.HELLFORK)));
         }
     }

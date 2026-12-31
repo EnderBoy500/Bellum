@@ -1,12 +1,13 @@
 package net.enderboy500.bellum.item;
 
 import net.enderboy500.bellum.Bellum;
-import net.enderboy500.enderlib.item.component.EnderLibComponents;
+import net.enderboy500.enderlib.impl.item.component.EnderLibComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 public class NaginataItem extends Item {
     public NaginataItem(ToolMaterial toolMaterial, Properties properties) {

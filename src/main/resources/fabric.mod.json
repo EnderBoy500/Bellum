@@ -28,9 +28,9 @@
 	"accessWidener": "bellum.accesswidener",
 	"depends": {
 		"fabricloader": "*",
-		"minecraft": "~1.21.11",
+		"minecraft": "~26.4",
 		"java": ">=21",
 		"fabric-api": "*",
-		"cipherlib": ">=1.0.0-1.21.11-beta"
+		"enderlib": ">=1.6.1-26.4"
 	}
 }

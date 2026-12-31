@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:golden_kunai"
+        "recipes": "bellum:golden_kunai"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

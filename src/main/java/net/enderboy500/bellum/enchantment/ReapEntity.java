@@ -21,7 +21,6 @@ public record ReapEntity() implements EnchantmentEntityEffect {
             Vec3 direction = mob.getLastAttacker().position().subtract(mob.position()).normalize();
             mob.addEffect(new MobEffectInstance(BellumMobEffects.STUN, 50));
             mob.push(direction.x * reapingStrength, direction.y * reapingStrength * 0.5, direction.z * reapingStrength);
-            mob.hurtMarked = true;
         }
     }
 

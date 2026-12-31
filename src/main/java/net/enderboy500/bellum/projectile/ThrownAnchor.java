@@ -5,7 +5,7 @@ import net.enderboy500.bellum.content.BellumEntities;
 import net.enderboy500.bellum.content.BellumItems;
 import net.enderboy500.bellum.content.BellumParticleTypes;
 import net.enderboy500.bellum.util.BellumDataComponents;
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,11 +16,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -58,9 +56,9 @@ public class ThrownAnchor extends AbstractArrow {
         super(BellumEntities.ANCHOR_ENTITY, livingEntity, level, itemStack, (ItemStack) null);
         this.entityData.set(ID_FOIL, itemStack.hasFoil());
         entityData.set(ANCHOR, itemStack);
-        setReeling(EItemUtils.hasEnchantment(itemStack, "reeling"));
-        setReaping(EItemUtils.hasEnchantment(itemStack, "reaping"));
-        setShockwave(EItemUtils.hasEnchantment(itemStack, "shockwave"));
+        setReeling(EItemUtil.hasEnchantment(itemStack, "reeling"));
+        setReaping(EItemUtil.hasEnchantment(itemStack, "reaping"));
+        setShockwave(EItemUtil.hasEnchantment(itemStack, "shockwave"));
         if (itemStack.has(BellumDataComponents.ANCHOR_CHAIN)) setChain(itemStack.get(BellumDataComponents.ANCHOR_CHAIN));
         else setChain(Bellum.DEFAULT_ANCHOR_CHAIN);
     }
@@ -69,9 +67,9 @@ public class ThrownAnchor extends AbstractArrow {
         super(BellumEntities.ANCHOR_ENTITY, d, e, f, level, itemStack, itemStack);
         this.entityData.set(ID_FOIL, itemStack.hasFoil());
         this.entityData.set(ANCHOR, itemStack);
-        setReeling(EItemUtils.hasEnchantment(itemStack, "reeling"));
-        setReaping(EItemUtils.hasEnchantment(itemStack, "reaping"));
-        setShockwave(EItemUtils.hasEnchantment(itemStack, "shockwave"));
+        setReeling(EItemUtil.hasEnchantment(itemStack, "reeling"));
+        setReaping(EItemUtil.hasEnchantment(itemStack, "reaping"));
+        setShockwave(EItemUtil.hasEnchantment(itemStack, "shockwave"));
         if (itemStack.has(BellumDataComponents.ANCHOR_CHAIN)) setChain(itemStack.get(BellumDataComponents.ANCHOR_CHAIN));
         else setChain(Bellum.DEFAULT_ANCHOR_CHAIN);
     }
@@ -176,16 +174,15 @@ public class ThrownAnchor extends AbstractArrow {
                 Minecraft.getInstance().level.addParticle(BellumParticleTypes.SHOCKWAVE, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
             }
             for (LivingEntity hitLivingEntity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius))) {
-                    this.hurtMarked = true;
-                    Vec3 distance = hitLivingEntity.getOnPos().offset(0, (int) (hitLivingEntity.getBbHeight() / 2f), 0).getCenter().subtract(this.getOnPos().getCenter());
-                    Vec3 footDistance = hitLivingEntity.getOnPos().getBottomCenter().subtract(this.getOnPos().getCenter());
-                    if (footDistance.y > distance.y) {
-                        distance = footDistance;
-                    }
-                    float proximity = (float) Mth.lerp(Mth.clamp(distance.length() / radius, 0, 1), 1, 0);
-                    Vec3 direction = distance.normalize().scale(proximity * 2);
-                    hitLivingEntity.addDeltaMovement(new Vec3(direction.x, direction.y, direction.z));
-                    hitLivingEntity.fallDistance = 0;
+                Vec3 distance = Vec3.atCenterOf(hitLivingEntity.getOnPos().offset(0, (int) (hitLivingEntity.getBbHeight() / 2f), 0)).subtract(Vec3.atCenterOf(this.getOnPos()));
+                Vec3 footDistance = Vec3.atBottomCenterOf(hitLivingEntity.getOnPos()).subtract(Vec3.atCenterOf(this.getOnPos()));
+                if (footDistance.y > distance.y) {
+                    distance = footDistance;
+                }
+                float proximity = (float) Mth.lerp(Mth.clampedLerp(distance.length() / radius, 0, 1), 1, 0);
+                Vec3 direction = distance.normalize().scale(proximity * 2);
+                hitLivingEntity.addDeltaMovement(new Vec3(direction.x, direction.y, direction.z));
+                hitLivingEntity.fallDistance = 0;
             }
             this.dealtDamage = true;
         }
@@ -209,7 +206,7 @@ public class ThrownAnchor extends AbstractArrow {
                         return;
                     }
                     float e = (float) (d / 5f);
-                    Vec3 vec3d = this.getOnPos().getCenter().subtract(entity.getEyePosition());
+                    Vec3 vec3d = Vec3.atCenterOf(this.getOnPos()).subtract(entity.getEyePosition());
                     entity.setDeltaMovement(entity.getDeltaMovement().scale(0.95).add(vec3d.normalize().scale(e)));
                     entity.fallDistance = 0;
                 } else {
@@ -271,7 +268,7 @@ public class ThrownAnchor extends AbstractArrow {
 
         this.dealtDamage = true;
         if (entity.hurtOrSimulate(damageSource, f)) {
-            if (entity.getType() == EntityType.ENDERMAN) {
+            if (entity.getType() == EntityTypes.ENDERMAN) {
                 return;
             }
 
@@ -282,10 +279,10 @@ public class ThrownAnchor extends AbstractArrow {
                 ServerLevel serverLevel = (ServerLevel) var7;
                 EnchantmentHelper.doPostAttackEffectsWithItemSourceOnBreak(serverLevel, entity, damageSource, this.getWeaponItem(), (item) -> this.kill(serverLevel));
                 if (hasReaping()) {
-                    Vec3 dir = entityHitResult.getLocation().subtract(entity2.getOnPos().getCenter()).normalize().scale(2);
-                    dir = entity2.getOnPos().getCenter().subtract(entityHitResult.getLocation()).scale(2 / 10f);
-                    entity.setDeltaMovement(dir.x, dir.y, dir.z);
-                    entity.hurtMarked = true;
+                    Vec3 dir = entityHitResult.getLocation().subtract(Vec3.atCenterOf(entity2.getOnPos())).normalize().scale(2);
+                    dir = Vec3.atCenterOf(entity2.getOnPos()).subtract(entityHitResult.getLocation()).scale(2 / 10);
+                    entity.push(dir.x, dir.y, dir.z);
+
                 }
             }
 
@@ -296,7 +293,7 @@ public class ThrownAnchor extends AbstractArrow {
             }
         }
 
-        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false);
+        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false, 1);
         this.setDeltaMovement(this.getDeltaMovement().multiply(0.02, 0.2, 0.02));
         this.playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
     }
@@ -338,7 +335,7 @@ public class ThrownAnchor extends AbstractArrow {
         } else if (player.addItem(this.getPickupItem())){
             return true;
         } else {
-            player.drop(this.getPickupItem(), true);
+            player.drop(this.getPickupItem(), true, Prediction.PREDICTED);
             return true;
         }
     }

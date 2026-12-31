@@ -2,8 +2,8 @@ package net.enderboy500.bellum.projectile;
 
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumDamageTypes;
-import net.enderboy500.enderlib.item.component.EnderLibComponents;
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
+import net.enderboy500.enderlib.impl.item.component.EnderLibComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Position;
@@ -60,7 +60,7 @@ public class PitchforkItem extends Item implements ProjectileItem {
     public boolean releaseUsing(ItemStack itemStack, Level level, LivingEntity livingEntity, int i) {
         if (livingEntity instanceof Player player) {
             int j = this.getUseDuration(itemStack, livingEntity) - i;
-            boolean hasAttuning = EItemUtils.hasEnchantment(itemStack, "attuning");
+            boolean hasAttuning = EItemUtil.hasEnchantment(itemStack, "attuning");
             if (j >= 10) {
                 Holder<SoundEvent> holder = EnchantmentHelper.pickHighestLevel(itemStack, EnchantmentEffectComponents.TRIDENT_SOUND).orElse(SoundEvents.TRIDENT_THROW);
                 if (hasAttuning && (player.getHealth() > 0 || player.experienceLevel > 0)) {

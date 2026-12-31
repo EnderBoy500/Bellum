@@ -1,7 +1,7 @@
 package net.enderboy500.bellum.util;
 
 import net.enderboy500.bellum.Bellum;
-import net.enderboy500.enderlib.registry.template.EUnvariedRegistry;
+import net.enderboy500.enderlib.api.registry.EUnvariedRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -22,9 +22,6 @@ public class BellumTags {
     public static final TagKey<Item> NAGINATA = registry.registerItemTags("naginata");
     public static final TagKey<Item> SCRIBE = registry.registerItemTags("scribes");
 
-    public static final TagKey<Item> PASSIVE_LENS = registry.registerItemTags("passive_lens");
-    public static final TagKey<Item> ACTIVE_LENS = registry.registerItemTags("active_lens");
-
     public static final TagKey<Block> SCRIBE_MINEABLE = registry.registerBlockTags("scribe_mineable");
     public static final TagKey<Block> SILKTOUCH_WITH_SCRIBE_BLACKLIST = registry.registerBlockTags("silktouch_with_scribe_blacklist");
 
@@ -39,7 +36,6 @@ public class BellumTags {
 
     public static final TagKey<EntityType<?>> DROPS_ATTUNING = registry.registerEntityTags("drops_attuning");
     public static final TagKey<EntityType<?>> DROPS_SHOCKWAVE = registry.registerEntityTags("drop_shockwave");
-    public static final TagKey<EntityType<?>> SOULLESS = registry.registerEntityTags("soulless");
 
 
     public static final TagKey<Enchantment> INCOMPATIBLE_WITH_ATTUNING = TagKey.create(Registries.ENCHANTMENT, Bellum.id("incompatible_with_attuning"));

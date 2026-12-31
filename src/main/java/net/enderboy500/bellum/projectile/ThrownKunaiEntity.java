@@ -14,6 +14,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.InventoryCarrier;
@@ -26,7 +27,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
@@ -103,7 +103,7 @@ public class ThrownKunaiEntity extends AbstractArrow implements InventoryCarrier
 
         this.dealtDamage = true;
         if (entity.hurtOrSimulate(damageSource, f)) {
-            if (entity.getType() == EntityType.ENDERMAN) {
+            if (entity.getType() == EntityTypes.ENDERMAN) {
                 return;
             }
 
@@ -114,14 +114,14 @@ public class ThrownKunaiEntity extends AbstractArrow implements InventoryCarrier
             }
         }
 
-        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false);
+        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false, 1);
         this.setDeltaMovement(this.getDeltaMovement().multiply(0.02, 0.2, 0.02));
         this.playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
         if (itemStack.has(BellumDataComponents.KUNAI_EFFECT)) itemStack.remove(BellumDataComponents.KUNAI_EFFECT);
         if (itemStack.getCustomName() == null) itemStack.set(DataComponents.ITEM_NAME, itemStack.getItem().getDefaultInstance().getItemName());
         level().addFreshEntity(new ItemEntity(level(), blockPosition().getX(), blockPosition().getY(), blockPosition().getZ(), itemStack));
         discard();
-    }
+    }/*
 
     @Override
     protected void onHitBlock(BlockHitResult blockHitResult) {
@@ -131,16 +131,7 @@ public class ThrownKunaiEntity extends AbstractArrow implements InventoryCarrier
         if (itemStack.getCustomName() == null) itemStack.set(DataComponents.ITEM_NAME, itemStack.getItem().getDefaultInstance().getItemName());
         level().addFreshEntity(new ItemEntity(level(), blockPosition().getX(), blockPosition().getY(), blockPosition().getZ(), itemStack));
         discard();
-    }
-
-    @Override
-    protected boolean tryPickup(Player player) {
-        return false;
-    }
-
-    @Override
-    public void playerTouch(Player player) {
-    }
+    }*/
 
     @Override
     protected void readAdditionalSaveData(ValueInput valueInput) {

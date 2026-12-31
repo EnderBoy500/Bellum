@@ -11,8 +11,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Random;
-
 public class ShockwaveParticle extends HugeExplosionParticle {
     public ShockwaveParticle(ClientLevel world, double x, double y, double z, double size, SpriteSet sprites) {
         super(world, x, y, z, size, sprites);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:golden_naginata"
+        "recipes": "bellum:golden_naginata"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

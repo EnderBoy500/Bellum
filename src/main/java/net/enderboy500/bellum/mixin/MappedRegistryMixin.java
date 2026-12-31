@@ -1,6 +1,5 @@
 package net.enderboy500.bellum.mixin;
 
-import net.enderboy500.bellum.Bellum;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.WritableRegistry;

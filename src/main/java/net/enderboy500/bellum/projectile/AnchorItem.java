@@ -3,8 +3,8 @@ package net.enderboy500.bellum.projectile;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumParticleTypes;
 import net.enderboy500.bellum.util.BellumDataComponents;
-import net.enderboy500.enderlib.item.component.EnderLibComponents;
-import net.enderboy500.enderlib.util.EItemUtils;
+import net.enderboy500.enderlib.api.util.EItemUtil;
+import net.enderboy500.enderlib.impl.item.component.EnderLibComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Position;
@@ -51,9 +51,9 @@ public class AnchorItem extends Item implements ProjectileItem {
                 player.awardStat(Stats.ITEM_USED.get(this));
                 if (level instanceof ServerLevel) {
                     ServerLevel serverLevel = (ServerLevel) level;
-                    int damage = EItemUtils.hasEnchantment(itemStack, "shockwave") ? 2 : 1;
+                    int damage = EItemUtil.hasEnchantment(itemStack, "shockwave") ? 2 : 1;
                     itemStack.hurtWithoutBreaking(damage, player);
-                    if (EItemUtils.hasEnchantment(itemStack, "shockwave")) player.getCooldowns().addCooldown(itemStack, 30);
+                    if (EItemUtil.hasEnchantment(itemStack, "shockwave")) player.getCooldowns().addCooldown(itemStack, 30);
                     ItemStack itemStack2 = itemStack.consumeAndReturn(1, player);
                     ThrownAnchor thrownAnchor = Projectile.spawnProjectileFromRotation(ThrownAnchor::new, serverLevel, itemStack2, player, 0.0F, 2.5F, 1.0F);
                     thrownAnchor.setReturnSlot(player.getInventory().getSelectedSlot());

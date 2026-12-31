@@ -1,7 +1,7 @@
 package net.enderboy500.bellum.content;
 
 import net.enderboy500.bellum.Bellum;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -10,7 +10,7 @@ import net.minecraft.world.item.CreativeModeTab;
 
 public class BellumCreativeModeTabs {
     public static final CreativeModeTab BELLUM_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(Bellum.MOD_ID, "bellum"), FabricItemGroup.builder()
+            Identifier.fromNamespaceAndPath(Bellum.MOD_ID, "bellum"), FabricCreativeModeTab.builder()
                     .title(Component.translatable("itemgroup.bellum"))
                     .icon(BellumItems.NETHERITE_SICKLE::getDefaultInstance)
                     .displayItems(((itemDisplayParameters, output) -> {
@@ -71,20 +71,6 @@ public class BellumCreativeModeTabs {
                         output.accept(BellumItems.IRON_SCRIBE);
                         output.accept(BellumItems.GOLDEN_SCRIBE);
                         output.accept(BellumItems.NETHERITE_SCRIBE);
-
-                        if (Bellum.experimentalEnabled) {
-                            output.accept(BellumExperimentalContent.GOGGLES);
-                            output.accept(BellumExperimentalContent.LENS);
-                            output.accept(BellumExperimentalContent.TRUE_SIGHT_LENS);
-                            output.accept(BellumExperimentalContent.TRACKING_LENS);
-                            output.accept(BellumExperimentalContent.OCTONOCULAR_LENS);
-                            output.accept(BellumExperimentalContent.CREEPER_LENS);
-                            output.accept(BellumExperimentalContent.CHROMATIC_INVERSION_LENS);
-                            output.accept(BellumExperimentalContent.BLURRY_LENS);
-                            output.accept(BellumExperimentalContent.RECONNAISSANCE_LENS);
-                            output.accept(BellumExperimentalContent.SPECTRAL_LENS);
-                            output.accept(BellumExperimentalContent.ECHO_LENS);
-                        }
                     })).build());
 
     public static void loadCreativeModeTabs() {}

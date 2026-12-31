@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:copper_naginata"
+        "recipes": "bellum:copper_naginata"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

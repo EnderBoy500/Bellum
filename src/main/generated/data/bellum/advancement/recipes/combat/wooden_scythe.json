@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:wooden_scythe"
+        "recipes": "bellum:wooden_scythe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

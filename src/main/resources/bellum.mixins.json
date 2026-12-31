@@ -13,12 +13,7 @@
 		"LivingEntityMixin",
 		"ModelRenderingMixin",
 		"FireChargeItemMixin",
-		"GameRendererMixin",
-		"HumanoidArmorLayerMixin",
-		"EntityMixin",
-		"MinecraftMixin",
-		"IceBlockMixin",
-		"SkullBlockMixin"
+		"IceBlockMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:wooden_naginata"
+        "recipes": "bellum:wooden_naginata"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

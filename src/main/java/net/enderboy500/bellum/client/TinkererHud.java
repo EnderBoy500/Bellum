@@ -2,13 +2,10 @@ package net.enderboy500.bellum.client;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -16,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TinkererHud {
-    public static void render(GuiGraphics context, DeltaTracker renderTickCounter) {
+    public static void render(GuiGraphicsExtractor context, DeltaTracker renderTickCounter) {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (player == null) return;

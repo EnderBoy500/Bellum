@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:wooden_battle_axe"
+        "recipes": "bellum:wooden_battle_axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

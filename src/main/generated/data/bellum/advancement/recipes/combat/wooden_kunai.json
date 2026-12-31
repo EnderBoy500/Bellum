@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bellum:wooden_kunai"
+        "recipes": "bellum:wooden_kunai"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

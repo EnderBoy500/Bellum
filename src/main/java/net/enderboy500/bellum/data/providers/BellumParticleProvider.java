@@ -2,27 +2,22 @@ package net.enderboy500.bellum.data.providers;
 
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.content.BellumParticleTypes;
-import net.enderboy500.enderlib.data.ParticleResourceProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.enderboy500.enderlib.api.data.ParticleResourceProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class BellumParticleProvider extends ParticleResourceProvider {
-    public BellumParticleProvider(FabricDataOutput output) {
+    public BellumParticleProvider(FabricPackOutput output) {
         super(output);
     }
 
     @Override
     protected void generate(Output output) {
         output.accept(BellumParticleTypes.ANCHOR_SWEEP, getNumberedList(Bellum.id("sweeps/anchor_sweep"), 7));
-        output.accept(BellumParticleTypes.CIPHERED_SWEEP, getNumberedList(Bellum.id("sweeps/ciphered_sweep"), 7));
-        output.accept(BellumParticleTypes.SOUL_SWEEP, getNumberedList(Bellum.id("sweeps/soul_sweep"), 7));
         output.accept(BellumParticleTypes.SHOCKWAVE, getNumberedList(Bellum.id("shockwave"), 7));
-        output.accept(BellumParticleTypes.FOOTSTEPS, Bellum.id("footstep"));
-        output.accept(BellumParticleTypes.SAFE_INDICATOR, Bellum.id("safe_indicator"));
-        output.accept(BellumParticleTypes.DANGER_INDICATOR, Bellum.id("danger_indicator"));
     }
 
     public List<Identifier> getNumberedList(Identifier base, int i) {

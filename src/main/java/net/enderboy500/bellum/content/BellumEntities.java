@@ -2,11 +2,10 @@ package net.enderboy500.bellum.content;
 
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.projectile.*;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricTrackedDataRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -29,6 +28,6 @@ public class BellumEntities {
 
 
     public static void loadEntities() {
-        FabricTrackedDataRegistry.register(Bellum.id("identifier"), IDENTIFIER);
+        FabricEntityDataRegistry.register(Bellum.id("identifier"), IDENTIFIER);
     }
 }

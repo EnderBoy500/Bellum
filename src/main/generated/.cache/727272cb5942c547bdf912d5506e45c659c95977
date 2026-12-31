@@ -1,7 +1,7 @@
-// 1.21.11	-999999999-01-01T00:00:00	Bellum/Advancements
-55a22c69e27b95ac1b57ab22d053d0c08db529d3 data/bellum/advancement/get_bellum_item.json
-f8a8878444e38cbea52a085e8ac66e55973ad003 data/bellum/advancement/get_kunai.json
-0f914efa4cb9d372ddd7237e978519bb6ef94c08 data/bellum/advancement/get_naginata.json
-899cf7ba65dd99d822164d89613479c1ae55570a data/bellum/advancement/get_scribe.json
-401d38c5f347264d31bb10a7c16d925a9ad46b42 data/bellum/advancement/pop_sickle.json
-870c315dd2c8ccd2151685d696b67ede6dfd45ab data/bellum/advancement/upgraded_trident.json
+// 26.4	-999999999-01-01T00:00:00	Bellum/Advancements
+2ce450b96636b7e79bff61c4d25b1d9f1c77d24b data/bellum/advancement/get_bellum_item.json
+dcc14680c8841259f20c0cff7b7e6a0b1eaa409e data/bellum/advancement/get_kunai.json
+bc350fffd61403103c952a29138f3d5748cc9131 data/bellum/advancement/get_naginata.json
+4a1498e9181315fe501fb2cc04c71f3c428ff73f data/bellum/advancement/get_scribe.json
+34f744dc92a6447c2825bab539102733d4fb112f data/bellum/advancement/pop_sickle.json
+0bfdbbff424e8fbfe3ff33447a030ec3504a7c2e data/bellum/advancement/updgraded_trident.json

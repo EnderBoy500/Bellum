@@ -5,30 +5,19 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.client.entity.state.ThrownAnchorRenderState;
-import net.enderboy500.bellum.client.entity.state.ThrownKunaiRenderState;
-import net.enderboy500.bellum.projectile.AnchorItem;
 import net.enderboy500.bellum.projectile.ThrownAnchor;
-import net.enderboy500.bellum.projectile.ThrownKunaiEntity;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 @Environment(EnvType.CLIENT)
@@ -41,12 +30,12 @@ public class ThrownAnchorRenderer extends EntityRenderer<ThrownAnchor, ThrownAnc
     }
 
     @Override
-    public void submit(ThrownAnchorRenderState thrownAnchorRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
+    public void submit(ThrownAnchorRenderState thrownAnchorRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState cameraRenderState) {
         poseStack.pushPose();
         poseStack.scale(0.5f,0.5f,0.5f);
         poseStack.translate(0,0.6,0);
-        poseStack.mulPose(Axis.YP.rotationDegrees(thrownAnchorRenderState.yRot - 90));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(thrownAnchorRenderState.xRot - 45));
+        poseStack.rotateDegrees(Axis.YP, thrownAnchorRenderState.yRot - 90);
+        poseStack.rotateDegrees(Axis.ZP, thrownAnchorRenderState.xRot - 45);
         thrownAnchorRenderState.itemStackRenderState.submit(poseStack, submitNodeCollector, thrownAnchorRenderState.lightCoords, OverlayTexture.NO_OVERLAY, thrownAnchorRenderState.outlineColor);
         poseStack.popPose();
         //DON'T TOUCH THE CHAIN RENDERER I DON'T KNOW HOW TO FIX IT IF IT BREAKS AGAIN
@@ -60,7 +49,7 @@ public class ThrownAnchorRenderer extends EntityRenderer<ThrownAnchor, ThrownAnc
             Vec3 second = owner.add(side);
             Vec3 third = owner.subtract(side);
             Vec3 fourth = ring.subtract(side);
-            submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entitySmoothCutout(thrownAnchorRenderState.chain), (entry, vertices) -> {
+            submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(thrownAnchorRenderState.chain), (entry, vertices) -> {
                 vertex(vertices, entry, first, 0.0F, 0.0F, thrownAnchorRenderState.lightCoords);
                 vertex(vertices, entry, second, 0.0F, length / 8.0F, thrownAnchorRenderState.lightCoords);
                 vertex(vertices, entry, third, 1.0F, length / 8.0F, thrownAnchorRenderState.lightCoords);

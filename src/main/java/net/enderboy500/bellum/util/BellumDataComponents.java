@@ -3,7 +3,7 @@ package net.enderboy500.bellum.util;
 import com.mojang.serialization.Codec;
 import net.enderboy500.bellum.Bellum;
 import net.enderboy500.bellum.util.component.KunaiEffectComponent;
-import net.enderboy500.enderlib.registry.template.EUnvariedRegistry;
+import net.enderboy500.enderlib.api.registry.EUnvariedRegistry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;

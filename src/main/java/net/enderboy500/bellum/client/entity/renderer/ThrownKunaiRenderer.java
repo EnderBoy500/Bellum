@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 
@@ -26,8 +26,8 @@ public class ThrownKunaiRenderer extends EntityRenderer<ThrownKunaiEntity, Throw
     @Override
     public void submit(ThrownKunaiRenderState thrownKunaiRenderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(thrownKunaiRenderState.yRot - 90));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(thrownKunaiRenderState.xRot + 225));
+        poseStack.rotateDegrees(Axis.YP, thrownKunaiRenderState.yRot - 90);
+        poseStack.rotateDegrees(Axis.ZP, thrownKunaiRenderState.xRot + 225);
         thrownKunaiRenderState.itemStackRenderState.submit(poseStack, submitNodeCollector, thrownKunaiRenderState.lightCoords, OverlayTexture.NO_OVERLAY, thrownKunaiRenderState.outlineColor);
         poseStack.popPose();
         super.submit(thrownKunaiRenderState, poseStack, submitNodeCollector, cameraRenderState);

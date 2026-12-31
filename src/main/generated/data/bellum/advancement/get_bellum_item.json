@@ -13,12 +13,10 @@
     }
   },
   "display": {
-    "background": "minecraft:gui/advancements/background/adventure",
     "description": {
       "translate": "advancement.bellum.bellum.desc"
     },
     "icon": {
-      "count": 1,
       "id": "bellum:iron_sickle"
     },
     "title": {
