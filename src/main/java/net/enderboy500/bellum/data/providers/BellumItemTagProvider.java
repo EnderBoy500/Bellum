@@ -27,7 +27,7 @@ public class BellumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .addTag(BellumTags.DAGGERS)
                 .addTag(BellumTags.KUNAIS)
                 .addTag(BellumTags.BATTLE_AXE)
-                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.LONGSWORDS)
                 .addTag(BellumTags.SCRIBE)
         ;
 
@@ -78,14 +78,14 @@ public class BellumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(BellumItemIds.NETHERITE_BATTLE_AXE)
         ;
 
-        builder(BellumTags.NAGINATA)
-                .add(BellumItemIds.WOODEN_NAGINATA)
-                .add(BellumItemIds.STONE_NAGINATA)
-                .add(BellumItemIds.COPPER_NAGINATA)
-                .add(BellumItemIds.IRON_NAGINATA)
-                .add(BellumItemIds.GOLDEN_NAGINATA)
-                .add(BellumItemIds.DIAMOND_NAGINATA)
-                .add(BellumItemIds.NETHERITE_NAGINATA)
+        builder(BellumTags.LONGSWORDS)
+                .add(BellumItemIds.WOODEN_LONGSWORD)
+                .add(BellumItemIds.STONE_LONGSWORD)
+                .add(BellumItemIds.COPPER_LONGSWORD)
+                .add(BellumItemIds.IRON_LONGSWORD)
+                .add(BellumItemIds.GOLDEN_LONGSWORD)
+                .add(BellumItemIds.DIAMOND_LONGSWORD)
+                .add(BellumItemIds.NETHERITE_LONGSWORD)
         ;
 
         builder(BellumTags.SCRIBE)
@@ -105,21 +105,21 @@ public class BellumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .addTag(BellumTags.DAGGERS)
                 .addTag(BellumTags.SCYTHES)
                 .addTag(BellumTags.BATTLE_AXE)
-                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.LONGSWORDS)
                 .add(BellumItemIds.ANCHOR)
         ;
         builder(ItemTags.SHARP_WEAPON_ENCHANTABLE)
                 .addTag(BellumTags.SICKLES)
                 .addTag(BellumTags.DAGGERS)
                 .addTag(BellumTags.SCYTHES)
-                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.LONGSWORDS)
                 .addTag(BellumTags.BATTLE_AXE)
         ;
         builder(ItemTags.DURABILITY_ENCHANTABLE)
                 .addTag(BellumTags.SICKLES)
                 .addTag(BellumTags.DAGGERS)
                 .addTag(BellumTags.SCYTHES)
-                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.LONGSWORDS)
                 .addTag(BellumTags.BATTLE_AXE)
                 .addTag(BellumTags.SCRIBE)
                 .add(BellumItemIds.ANCHOR)
@@ -147,14 +147,14 @@ public class BellumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .addTag(BellumTags.SICKLES)
                 .addTag(BellumTags.DAGGERS)
                 .addTag(BellumTags.SCYTHES)
-                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.LONGSWORDS)
                 .addTag(BellumTags.BATTLE_AXE)
         ;
         builder(ItemTags.WEAPON_ENCHANTABLE)
                 .addTag(BellumTags.SICKLES)
                 .addTag(BellumTags.DAGGERS)
                 .addTag(BellumTags.SCYTHES)
-                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.LONGSWORDS)
                 .addTag(BellumTags.BATTLE_AXE)
         ;
         builder(BellumTags.SHIELD_ENCHANTABLE)
@@ -172,15 +172,13 @@ public class BellumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         builder(BellumTags.SHOCKWAVE_DROPPING_WEAPON)
                 .add(BellumItemIds.ANCHOR)
         ;
-        builder(BellumTags.ROCKET_BOOST_ENCHANTABLE)
-                .add(ItemIds.ELYTRA)
-        ;
+
         builder(ItemTags.VANISHING_ENCHANTABLE)
                 .addTag(BellumTags.SICKLES)
                 .addTag(BellumTags.DAGGERS)
                 .addTag(BellumTags.SCYTHES)
                 .addTag(BellumTags.BATTLE_AXE)
-                .addTag(BellumTags.NAGINATA)
+                .addTag(BellumTags.LONGSWORDS)
                 .addTag(BellumTags.SCRIBE)
                 .add(BellumItemIds.ANCHOR)
         ;
@@ -195,8 +193,10 @@ public class BellumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(BellumItemIds.GOLDEN_SICKLE)
                 .add(BellumItemIds.GOLDEN_SCYTHE)
                 .add(BellumItemIds.GOLDEN_KUNAI)
-                .add(BellumItemIds.GOLDEN_NAGINATA)
+                .add(BellumItemIds.GOLDEN_LONGSWORD)
                 .add(BellumItemIds.GOLDEN_SCRIBE)
         ;
+
+        builder(BellumTags.DASH_ENCHANTABLE).addTag(BellumTags.LONGSWORDS);
     }
 }

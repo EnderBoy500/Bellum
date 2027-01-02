@@ -174,6 +174,7 @@ public class ThrownAnchor extends AbstractArrow {
                 Minecraft.getInstance().level.addParticle(BellumParticleTypes.SHOCKWAVE, this.getX(), this.getY(), this.getZ(), 0, 0, 0);
             }
             for (LivingEntity hitLivingEntity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius))) {
+                int level = Bellum.getLevel(level(), entityData.get(getAnchor()), Bellum.id("shockwave"));
                 Vec3 distance = Vec3.atCenterOf(hitLivingEntity.getOnPos().offset(0, (int) (hitLivingEntity.getBbHeight() / 2f), 0)).subtract(Vec3.atCenterOf(this.getOnPos()));
                 Vec3 footDistance = Vec3.atBottomCenterOf(hitLivingEntity.getOnPos()).subtract(Vec3.atCenterOf(this.getOnPos()));
                 if (footDistance.y > distance.y) {
@@ -181,7 +182,8 @@ public class ThrownAnchor extends AbstractArrow {
                 }
                 float proximity = (float) Mth.lerp(Mth.clampedLerp(distance.length() / radius, 0, 1), 1, 0);
                 Vec3 direction = distance.normalize().scale(proximity * 2);
-                hitLivingEntity.addDeltaMovement(new Vec3(direction.x, direction.y, direction.z));
+                hitLivingEntity.addDeltaMovement(new Vec3(direction.x * level / 2, direction.y * level / 2.5, direction.z * level / 2));
+                hitLivingEntity.syncVelocity = true;
                 hitLivingEntity.fallDistance = 0;
             }
             this.dealtDamage = true;
@@ -279,9 +281,16 @@ public class ThrownAnchor extends AbstractArrow {
                 ServerLevel serverLevel = (ServerLevel) var7;
                 EnchantmentHelper.doPostAttackEffectsWithItemSourceOnBreak(serverLevel, entity, damageSource, this.getWeaponItem(), (item) -> this.kill(serverLevel));
                 if (hasReaping()) {
-                    Vec3 dir = entityHitResult.getLocation().subtract(Vec3.atCenterOf(entity2.getOnPos())).normalize().scale(2);
-                    dir = Vec3.atCenterOf(entity2.getOnPos()).subtract(entityHitResult.getLocation()).scale(2 / 10);
-                    entity.push(dir.x, dir.y, dir.z);
+                    int level = Bellum.getLevel(level(), entityData.get(getAnchor()), Bellum.id("reaping"));
+                    if (level < 3) {
+                        Vec3 dir = entityHitResult.getLocation().subtract(Vec3.atCenterOf(entity2.getOnPos())).normalize().scale(2);
+                        dir = Vec3.atCenterOf(entity2.getOnPos()).subtract(entityHitResult.getLocation()).scale(2 / 10);
+                        entity.push(dir.x * level, dir.y  * level, dir.z * level);
+                    } else {
+                        Vec3 dir = entityHitResult.getLocation().subtract(Vec3.atCenterOf(entity2.getOnPos())).normalize();
+                        dir = Vec3.atCenterOf(entity2.getOnPos()).subtract(entityHitResult.getLocation()).scale(0.5);
+                        entity.push(dir.x, dir.y, dir.z);
+                    }
 
                 }
             }

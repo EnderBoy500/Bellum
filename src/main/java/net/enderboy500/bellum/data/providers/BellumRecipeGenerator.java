@@ -56,9 +56,9 @@ public class BellumRecipeGenerator extends FabricRecipeProvider {
                         .pattern("/").pattern("#").unlockedBy(getHasName(outputItem), has(base)).save(output);
             }
 
-            public void generateNaginata(ItemLike base, Item outputItem) {
-                this.shaped(RecipeCategory.COMBAT, outputItem).define('#', base).define('/', Items.STICK).pattern("  #")
-                        .pattern(" / ").pattern("/  ").unlockedBy(getHasName(outputItem), has(base)).save(output);
+            public void generateLongsword(ItemLike sword, ItemLike base, Item outputItem) {
+                this.shaped(RecipeCategory.COMBAT, outputItem).define('#', base).define('S', sword)
+                        .pattern("  #").pattern("## ").pattern("S# ").unlockedBy(getHasName(outputItem), has(sword)).save(output);
             }
 
             @Override
@@ -106,14 +106,16 @@ public class BellumRecipeGenerator extends FabricRecipeProvider {
                 generateBattleAxe(BellumItems.GOLDEN_BATTLE_AXE, Items.GOLD_INGOT);
                 generateBattleAxe(BellumItems.DIAMOND_BATTLE_AXE, Items.DIAMOND);
 
-                generateNaginata(Items.WOODEN_SWORD, BellumItems.WOODEN_NAGINATA);
-                generateNaginata(Items.STONE_SWORD, BellumItems.STONE_NAGINATA);
-                generateNaginata(Items.COPPER_SWORD, BellumItems.COPPER_NAGINATA);
-                generateNaginata(Items.IRON_SWORD, BellumItems.IRON_NAGINATA);
-                generateNaginata(Items.GOLDEN_SWORD, BellumItems.GOLDEN_NAGINATA);
-                generateNaginata(Items.DIAMOND_SWORD, BellumItems.DIAMOND_NAGINATA);
+                this.shaped(RecipeCategory.COMBAT, BellumItems.WOODEN_LONGSWORD).define('#', ItemTags.PLANKS).define('S', Items.WOODEN_SWORD)
+                        .pattern("  #").pattern("## ").pattern("S# ").unlockedBy(getHasName(BellumItems.WOODEN_LONGSWORD), has(Items.WOODEN_SWORD)).save(output);
+                this.shaped(RecipeCategory.COMBAT, BellumItems.STONE_LONGSWORD).define('#', ItemTags.STONE_TOOL_MATERIALS).define('S', Items.STONE_SWORD)
+                        .pattern("  #").pattern("## ").pattern("S# ").unlockedBy(getHasName(BellumItems.STONE_LONGSWORD), has(Items.STONE_SWORD)).save(output);
+                generateLongsword(Items.COPPER_SWORD, Items.COPPER_INGOT, BellumItems.COPPER_LONGSWORD);
+                generateLongsword(Items.IRON_SWORD, Items.IRON_INGOT, BellumItems.IRON_LONGSWORD);
+                generateLongsword(Items.GOLDEN_SWORD, Items.GOLD_INGOT, BellumItems.GOLDEN_LONGSWORD);
+                generateLongsword(Items.DIAMOND_SWORD, Items.DIAMOND, BellumItems.DIAMOND_LONGSWORD);
 
-                netheriteSmithing(BellumItems.DIAMOND_NAGINATA, RecipeCategory.COMBAT, BellumItems.NETHERITE_NAGINATA);
+                netheriteSmithing(BellumItems.DIAMOND_LONGSWORD, RecipeCategory.COMBAT, BellumItems.NETHERITE_LONGSWORD);
 
                 this.shaped(RecipeCategory.COMBAT, BellumItems.NETHERITE_KUNAI, 8).define('#', BellumItems.DIAMOND_KUNAI)
                         .define('N', Items.NETHERITE_INGOT).pattern("###").pattern("#N#").pattern("###")

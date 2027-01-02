@@ -19,7 +19,7 @@ public class BellumTags {
     public static final TagKey<Item> DAGGERS = registry.registerItemTags("daggers");
     public static final TagKey<Item> KUNAIS = registry.registerItemTags("kunais");
     public static final TagKey<Item> BATTLE_AXE = registry.registerItemTags("battle_axes");
-    public static final TagKey<Item> NAGINATA = registry.registerItemTags("naginata");
+    public static final TagKey<Item> LONGSWORDS = registry.registerItemTags("longswords");
     public static final TagKey<Item> SCRIBE = registry.registerItemTags("scribes");
 
     public static final TagKey<Block> SCRIBE_MINEABLE = registry.registerBlockTags("scribe_mineable");
@@ -29,7 +29,7 @@ public class BellumTags {
     public static final TagKey<Item> REAPING_ENCHANTABLE = registry.registerItemTags("reaping_enchantable");
     public static final TagKey<Item> REELING_ENCHANTABLE = registry.registerItemTags("reeling_enchantable");
     public static final TagKey<Item> SHOCKWAVE_ENCHANTABLE = registry.registerItemTags("shockwave_enchantable");
-    public static final TagKey<Item> ROCKET_BOOST_ENCHANTABLE = registry.registerItemTags("rocket_boost_enchantable");
+    public static final TagKey<Item> DASH_ENCHANTABLE = registry.registerItemTags("dash_enchantable");
 
     public static final TagKey<Item> ATTUNING_DROPPING_WEAPON = registry.registerItemTags("attuning_dropping_weapon");
     public static final TagKey<Item> SHOCKWAVE_DROPPING_WEAPON = registry.registerItemTags("shockwave_dropping_weapon");
@@ -42,6 +42,7 @@ public class BellumTags {
     public static final TagKey<Enchantment> INCOMPATIBLE_WITH_REELING = TagKey.create(Registries.ENCHANTMENT, Bellum.id("incompatible_with_reeling"));
     public static final TagKey<Enchantment> INCOMPATIBLE_WITH_REAPING = TagKey.create(Registries.ENCHANTMENT, Bellum.id("incompatible_with_reaping"));
     public static final TagKey<Enchantment> INCOMPATIBLE_WITH_SHOCKWAVE = TagKey.create(Registries.ENCHANTMENT, Bellum.id("incompatible_with_shockwave"));
+    public static final TagKey<Enchantment> INCOMPATIBLE_WITH_DASH = TagKey.create(Registries.ENCHANTMENT, Bellum.id("incompatible_with_dash"));
     public static final TagKey<Enchantment> DROPPED_BY_ELDER_GUARDIAN = TagKey.create(Registries.ENCHANTMENT, Bellum.id("dropped_by_elder_guardian"));
     public static final TagKey<Enchantment> DROPPED_BY_DROWNED = TagKey.create(Registries.ENCHANTMENT, Bellum.id("dropped_by_drowned"));
 

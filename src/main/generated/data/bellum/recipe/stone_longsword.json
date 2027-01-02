@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "#minecraft:stone_tool_materials",
+    "S": "minecraft:stone_sword"
+  },
+  "pattern": [
+    "  #",
+    "## ",
+    "S# "
+  ],
+  "result": {
+    "id": "bellum:stone_longsword"
+  }
+}

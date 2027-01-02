@@ -1,6 +1,0 @@
-{
-	"parent": "bellum:item/naginata",
-	"textures": {
-		"layer0": "bellum:item/iron_naginata"
-	}
-}

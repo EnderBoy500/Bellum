@@ -1,0 +1,32 @@
+{
+  "parent": "bellum:get_bellum_item",
+  "criteria": {
+    "got_longsword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#bellum:longswords"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.bellum.a_really_long_sword.desc"
+    },
+    "icon": {
+      "id": "bellum:iron_longsword"
+    },
+    "title": {
+      "translate": "advancement.bellum.a_really_long_sword.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_longsword"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

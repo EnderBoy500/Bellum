@@ -1,18 +1,22 @@
 package net.enderboy500.bellum;
 
 import net.enderboy500.bellum.content.*;
-import net.enderboy500.bellum.networking.BellumPackets;
 import net.enderboy500.bellum.util.BellumDataComponents;
 import net.enderboy500.bellum.util.BellumTags;
 import net.enderboy500.bellum.util.event.BellumSoundEvents;
 import net.enderboy500.enderlib.api.event.CanEntityHealEvent;
+import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,8 +63,6 @@ public class Bellum implements ModInitializer {
 
 		BellumRecipes.load();
 
-		BellumPackets.load();
-
 		BellumSoundEvents.loadSoundEvents();
 		BellumTags.loadTags();
 		BellumDataComponents.loadDataComponents();
@@ -100,6 +102,16 @@ public class Bellum implements ModInitializer {
 		});
 
 		LOGGER.info("Finished Initializing Bellum");
+	}
+
+	public static int getLevel(Level level, ItemStack stack, Identifier enchantKey) {
+		return EItemUtil.hasEnchantment(stack, enchantKey.getPath()) ?
+				EnchantmentHelper.getEnchantmentsForCrafting(stack)
+						.getLevel(level.registryAccess()
+								.lookupOrThrow(Registries.ENCHANTMENT)
+								.getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, enchantKey))
+						)
+				: 0;
 	}
 
 }

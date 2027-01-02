@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:gold_ingot",
+    "S": "minecraft:golden_sword"
+  },
+  "pattern": [
+    "  #",
+    "## ",
+    "S# "
+  ],
+  "result": {
+    "id": "bellum:golden_longsword"
+  }
+}

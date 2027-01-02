@@ -68,18 +68,18 @@ public class BellumAdvancementProvider extends FabricAdvancementProvider {
                 ).addCriterion("got_kunai", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(itemRegistryEntryLookup, BellumTags.KUNAIS)))
                 .save(consumer, Bellum.id("get_kunai"));
 
-        AdvancementHolder reallySwordOnAStick = Advancement.Builder.advancement()
+        AdvancementHolder aReallyLongSword = Advancement.Builder.advancement()
                 .parent(bellum)
                 .display(
-                        BellumItems.IRON_NAGINATA,
-                        Component.translatable("advancement.bellum.really_sword_on_a_stick.title"),
-                        Component.translatable("advancement.bellum.really_sword_on_a_stick.desc"),
+                        BellumItems.IRON_LONGSWORD,
+                        Component.translatable("advancement.bellum.a_really_long_sword.title"),
+                        Component.translatable("advancement.bellum.a_really_long_sword.desc"),
                         AdvancementType.TASK,
                         true,
                         true,
                         false
-                ).addCriterion("got_naginata", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(itemRegistryEntryLookup, BellumTags.NAGINATA)))
-                .save(consumer, Bellum.id("get_naginata"));
+                ).addCriterion("got_longsword", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(itemRegistryEntryLookup, BellumTags.LONGSWORDS)))
+                .save(consumer, Bellum.id("got_longsword"));
 
         AdvancementHolder aFieryUpgrade = Advancement.Builder.advancement()
                 .parent(bellum)
@@ -107,33 +107,6 @@ public class BellumAdvancementProvider extends FabricAdvancementProvider {
                 ).addCriterion("got_scribe", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(itemRegistryEntryLookup, BellumTags.SCRIBE)))
                 .save(consumer, Bellum.id("get_scribe"));
 
-        /*AdvancementHolder goggleCom = Advancement.Builder.advancement()
-                .parent(bellum)
-                .display(
-                        BellumExperimentalContent.GOGGLES,
-                        Component.translatable("advancement.bellum.goggle_com.title"),
-                        Component.translatable("advancement.bellum.goggle_com.desc"),
-                        null,
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                ).addCriterion("got_goggles", InventoryChangeTrigger.TriggerInstance.hasItems(BellumExperimentalContent.GOGGLES))
-                .save(consumer, Bellum.MOD_ID + ":get_goggles");
 
-        AdvancementHolder lensCollector = Advancement.Builder.advancement()
-                .parent(goggleCom)
-                .display(
-                        BellumExperimentalContent.TRUE_SIGHT_LENS,
-                        Component.translatable("advancement.bellum.lens_collector.title"),
-                        Component.translatable("advancement.bellum.lens_collector.desc"),
-                        null,
-                        AdvancementType.GOAL,
-                        true,
-                        true,
-                        false
-                ).addCriterion("got_lenses", InventoryChangeTrigger.TriggerInstance.hasItems(BellumExperimentalContent.TRUE_SIGHT_LENS, BellumExperimentalContent.RECONNAISSANCE_LENS,
-                        BellumExperimentalContent.SPECTRAL_LENS, BellumExperimentalContent.TRACKING_LENS))
-                .save(consumer, Bellum.MOD_ID + ":got_lenses");*/
     }
 }

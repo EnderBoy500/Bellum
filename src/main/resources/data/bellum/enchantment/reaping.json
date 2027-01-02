@@ -1,5 +1,5 @@
 {
-  "anvil_cost": 1,
+  "anvil_cost": 2,
   "description": {
     "translate": "enchantment.bellum.reaping"
   },
@@ -19,7 +19,7 @@
     "base": 21,
     "per_level_above_first": 11
   },
-  "max_level": 1,
+  "max_level": 3,
   "min_cost": {
     "base": 1,
     "per_level_above_first": 11

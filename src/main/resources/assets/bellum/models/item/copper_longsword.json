@@ -1,0 +1,6 @@
+{
+	"parent": "bellum:item/longsword",
+	"textures": {
+		"layer0": "bellum:item/copper_longsword"
+	}
+}

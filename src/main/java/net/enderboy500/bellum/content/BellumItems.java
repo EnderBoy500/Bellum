@@ -84,19 +84,19 @@ public class BellumItems {
 
     public static final Item HELLFORK_UPGRADE_SMITHING_TEMPLATE = register(BellumItemIds.HELLFORK_UPGRADE_SMITHING_TEMPLATE.identifier().getPath(), SmithingTemplateUtil::createHellforkUpgradeTemplate, (new Item.Properties()).rarity(Rarity.RARE).fireResistant());
 
-    public static final Item WOODEN_NAGINATA = register(BellumItemIds.WOODEN_NAGINATA.identifier().getPath(), properties -> new NaginataItem(ToolMaterial.WOOD, properties),
+    public static final Item WOODEN_LONGSWORD = register(BellumItemIds.WOODEN_LONGSWORD.identifier().getPath(), properties -> new LongswordItem(ToolMaterial.WOOD, properties, 0.2f),
             new Item.Properties());
-    public static final Item STONE_NAGINATA = register(BellumItemIds.STONE_NAGINATA.identifier().getPath(), properties -> new NaginataItem(ToolMaterial.STONE, properties),
+    public static final Item STONE_LONGSWORD = register(BellumItemIds.STONE_LONGSWORD.identifier().getPath(), properties -> new LongswordItem(ToolMaterial.STONE, properties, 0.2f),
             new Item.Properties());
-    public static final Item COPPER_NAGINATA = register(BellumItemIds.COPPER_NAGINATA.identifier().getPath(), properties -> new NaginataItem(ToolMaterial.COPPER, properties),
+    public static final Item COPPER_LONGSWORD = register(BellumItemIds.COPPER_LONGSWORD.identifier().getPath(), properties -> new LongswordItem(ToolMaterial.COPPER, properties, 0.3f),
             new Item.Properties());
-    public static final Item IRON_NAGINATA = register(BellumItemIds.IRON_NAGINATA.identifier().getPath(), properties -> new NaginataItem(ToolMaterial.IRON, properties),
+    public static final Item IRON_LONGSWORD = register(BellumItemIds.IRON_LONGSWORD.identifier().getPath(), properties -> new LongswordItem(ToolMaterial.IRON, properties, 0.4f),
             new Item.Properties());
-    public static final Item GOLDEN_NAGINATA = register(BellumItemIds.GOLDEN_NAGINATA.identifier().getPath(), properties -> new NaginataItem(ToolMaterial.GOLD, properties),
+    public static final Item GOLDEN_LONGSWORD = register(BellumItemIds.GOLDEN_LONGSWORD.identifier().getPath(), properties -> new LongswordItem(ToolMaterial.GOLD, properties, 0.5f),
             new Item.Properties());
-    public static final Item DIAMOND_NAGINATA = register(BellumItemIds.DIAMOND_NAGINATA.identifier().getPath(), properties -> new NaginataItem(ToolMaterial.DIAMOND, properties),
+    public static final Item DIAMOND_LONGSWORD = register(BellumItemIds.DIAMOND_LONGSWORD.identifier().getPath(), properties -> new LongswordItem(ToolMaterial.DIAMOND, properties, 0.6f),
             new Item.Properties());
-    public static final Item NETHERITE_NAGINATA = register(BellumItemIds.NETHERITE_NAGINATA.identifier().getPath(), properties -> new NaginataItem(ToolMaterial.NETHERITE, properties),
+    public static final Item NETHERITE_LONGSWORD = register(BellumItemIds.NETHERITE_LONGSWORD.identifier().getPath(), properties -> new LongswordItem(ToolMaterial.NETHERITE, properties, 0.8f),
             new Item.Properties().fireResistant());
 
     public static final Item COPPER_SCRIBE = register(BellumItemIds.COPPER_SCRIBE.identifier().getPath(), properties -> new ScribeItem(ToolMaterial.COPPER, properties), new Item.Properties());

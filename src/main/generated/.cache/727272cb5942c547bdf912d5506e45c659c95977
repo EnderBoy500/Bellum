@@ -1,7 +1,7 @@
 // 26.4	-999999999-01-01T00:00:00	Bellum/Advancements
 2ce450b96636b7e79bff61c4d25b1d9f1c77d24b data/bellum/advancement/get_bellum_item.json
 dcc14680c8841259f20c0cff7b7e6a0b1eaa409e data/bellum/advancement/get_kunai.json
-bc350fffd61403103c952a29138f3d5748cc9131 data/bellum/advancement/get_naginata.json
 4a1498e9181315fe501fb2cc04c71f3c428ff73f data/bellum/advancement/get_scribe.json
+f292ac64fdf25fff0511ebc92caf2a2b20e0089a data/bellum/advancement/got_longsword.json
 34f744dc92a6447c2825bab539102733d4fb112f data/bellum/advancement/pop_sickle.json
 0bfdbbff424e8fbfe3ff33447a030ec3504a7c2e data/bellum/advancement/updgraded_trident.json

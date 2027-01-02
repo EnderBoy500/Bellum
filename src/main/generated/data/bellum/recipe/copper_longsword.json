@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:copper_ingot",
+    "S": "minecraft:copper_sword"
+  },
+  "pattern": [
+    "  #",
+    "## ",
+    "S# "
+  ],
+  "result": {
+    "id": "bellum:copper_longsword"
+  }
+}

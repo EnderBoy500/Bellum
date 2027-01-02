@@ -52,13 +52,13 @@ public class BellumItemIds {
 
     public static final ResourceKey<Item> HELLFORK_UPGRADE_SMITHING_TEMPLATE = create("hellfork_upgrade_smithing_template");
 
-    public static final ResourceKey<Item> WOODEN_NAGINATA = create("wooden_naginata");
-    public static final ResourceKey<Item> STONE_NAGINATA = create("stone_naginata");
-    public static final ResourceKey<Item> COPPER_NAGINATA = create("copper_naginata");
-    public static final ResourceKey<Item> IRON_NAGINATA = create("iron_naginata");
-    public static final ResourceKey<Item> GOLDEN_NAGINATA = create("golden_naginata");
-    public static final ResourceKey<Item> DIAMOND_NAGINATA = create("diamond_naginata");
-    public static final ResourceKey<Item> NETHERITE_NAGINATA = create("netherite_naginata");
+    public static final ResourceKey<Item> WOODEN_LONGSWORD = create("wooden_longsword");
+    public static final ResourceKey<Item> STONE_LONGSWORD = create("stone_longsword");
+    public static final ResourceKey<Item> COPPER_LONGSWORD = create("copper_longsword");
+    public static final ResourceKey<Item> IRON_LONGSWORD = create("iron_longsword");
+    public static final ResourceKey<Item> GOLDEN_LONGSWORD = create("golden_longsword");
+    public static final ResourceKey<Item> DIAMOND_LONGSWORD = create("diamond_longsword");
+    public static final ResourceKey<Item> NETHERITE_LONGSWORD = create("netherite_longsword");
 
     public static final ResourceKey<Item> COPPER_SCRIBE = create("copper_scribe");
     public static final ResourceKey<Item> IRON_SCRIBE = create("iron_scribe");

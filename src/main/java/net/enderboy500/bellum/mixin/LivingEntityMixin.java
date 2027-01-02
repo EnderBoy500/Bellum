@@ -1,12 +1,12 @@
 package net.enderboy500.bellum.mixin;
 
 import net.enderboy500.bellum.content.BellumDamageTypes;
+import net.enderboy500.bellum.item.LongswordItem;
 import net.enderboy500.bellum.util.BellumTags;
 import net.enderboy500.enderlib.api.util.EItemUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -34,7 +34,12 @@ public abstract class LivingEntityMixin extends Entity {
     public abstract @org.jspecify.annotations.Nullable ItemStack getItemBlockingWith();
 
     @Shadow
-    public abstract ItemStack getItemInHand(InteractionHand interactionHand);
+    public abstract ItemStack getMainHandItem();
+
+    @Inject(method = "jumpFromGround", at = @At("HEAD"))
+    public void onJump(CallbackInfo ci) {
+        if (this.getMainHandItem().getItem() instanceof LongswordItem silverLongSwordItem) silverLongSwordItem.dash((LivingEntity)(Object)this,this.getMainHandItem());
+    }
 
     public LivingEntityMixin(EntityType<?> type, Level world) {
         super(type, world);
